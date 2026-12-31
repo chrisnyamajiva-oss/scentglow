@@ -5,7 +5,11 @@ const KEY='scent-and-glow-bag',calm=matchMedia('(prefers-reduced-motion:reduce)'
 const money=n=>SHOP.currency+n.toFixed(2);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const CATS=[['all','All'],['makeup','Makeup'],['skin','Skincare'],['hair','Hair care'],['scent','Fragrance and body'],['natural','Naturals'],['candle','Candles']];
-const FIELDS=['buyer','area','note'];
+const FIELDS=['buyer','area','note','email','tel','address'];
+// Pay now shows only when it is switched on in products.js and the payment server says it is ready.
+// 'preview' shows the whole flow without taking any payment.
+let online=false,zone='';
+const fee=()=>online&&zone!==''?SHOP.delivery[zone][1]:0;
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.5 15.5 3.5 9.300A4.6 4.6 0 0 1 12 6.800a4.6 4.6 0 0 1 8.5 2.500c0 6.2-8.5 11.2-8.5 11.200z"/></svg>';
 const tone={};                       // shade showing on each tile
 let cat='all',cart=[],saved=[],open=null,shade=0,qty=1,timer;
@@ -22,7 +26,7 @@ const items=n=>n+(n===1?' item':' items');
 
 /* ---------- saving on this device ---------- */
 const payBy=()=>document.querySelector('[name=pay]:checked').value;
-const state=()=>({cart,saved,f:FIELDS.map(i=>$(i).value),pay:payBy()});
+const state=()=>({cart,saved,f:FIELDS.map(i=>$(i).value),pay:payBy(),zone});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}};
 const load=d=>{
  if(!d||!Array.isArray(d.cart))return;
@@ -30,14 +34,15 @@ const load=d=>{
  saved=(Array.isArray(d.saved)?d.saved:[]).filter(get);
  FIELDS.forEach((i,k)=>$(i).value=d.f?.[k]||'');
  all('[name=pay]').forEach(r=>{if(r.value===d.pay)r.checked=true});
+ zone=SHOP.delivery?.[d.zone]&&d.zone!==''?d.zone:'';
 };
 
 /* ---------- WhatsApp ---------- */
 const wa=t=>`https://wa.me/${SHOP.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
 const order=()=>[`Hi ${SHOP.name}, I would like to order:`,'',
  ...cart.map(l=>`${l.n} x ${title(l)}, ${money(get(l.id).price*l.n)}`),'',
- `Total before delivery: ${money(sum())}`,`Payment: ${payBy()}`,
- ...[['Name','buyer'],['Delivery area','area'],['Note','note']].filter(x=>$(x[1]).value.trim()).map(x=>`${x[0]}: ${$(x[1]).value.trim()}`)].join('\n');
+ `Total before delivery: ${money(sum())}`,...(online?[]:[`Payment: ${payBy()}`]),
+ ...[['Name','buyer'],...(online?[['Address','address']]:[['Delivery area','area']]),['Note','note']].filter(x=>$(x[1]).value.trim()).map(x=>`${x[0]}: ${$(x[1]).value.trim()}`)].join('\n');
 const when=p=>wa(`Hi ${SHOP.name}, please tell me when ${p.name} is ${p.soon?'available':'back'}.`);
 const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
 function toast(t,undo){
@@ -132,7 +137,39 @@ box.addEventListener('touchstart',e=>{const li=e.target.closest('.li');if(!li||e
 box.addEventListener('touchmove',e=>{if(!row)return;const x=e.touches[0].clientX-x0,y=e.touches[0].clientY-y0;if(!lock&&Math.hypot(x,y)>8)lock=Math.abs(x)>Math.abs(y)?1:2;if(lock!==1)return;e.preventDefault();dx=Math.min(0,x);row.firstElementChild.style.transform=`translateX(${dx}px)`;row.classList.toggle('gone',dx<-90)},{passive:false});
 const end=()=>{if(!row)return;const r=row,i=[...box.children].indexOf(r);row=null;if(dx<-90)drop(i);else{r.firstElementChild.style.transform='';r.classList.remove('gone')}};
 box.addEventListener('touchend',end);box.addEventListener('touchcancel',()=>{dx=0;end()})}
-function link(){$('total').textContent=money(sum());$('send').href=wa(order())}
+function link(){
+ $('send').href=wa(order());$('total').textContent=money(sum()+fee());if(!online)return;
+ $('total-is').textContent=zone===''?'Total before delivery':'Total to pay';$('paynow').textContent=zone===''?'Pay now':'Pay '+money(sum()+fee())+' now';
+ $('sums').innerHTML=zone===''?'':`<span>Products</span><span>${money(sum())}</span><span>Delivery, ${esc(SHOP.delivery[zone][0])}</span><span>${money(fee())}</span>`;
+}
+
+/* ---------- paying online ---------- */
+function openPay(mode){
+ online=mode;document.body.classList.add('online');$('send').textContent='Order on WhatsApp instead';$('send').className='x';
+ $('zones').innerHTML=SHOP.delivery.map((d,i)=>`<label><input type="radio" name="zone" value="${i}"${zone===i?' checked':''}><span>${esc(d[0])}, ${money(d[1])}</span></label>`).join('');
+ all('[name=zone]').forEach(r=>r.addEventListener('change',()=>{zone=+r.value;$('pay-error').hidden=true;link();save()}));
+ if(mode==='preview')$('paynow').after(Object.assign(document.createElement('small'),{textContent:'Preview only: no payment is taken.'}));
+ link();
+}
+const need=[['buyer','Please add your name.',v=>v],['email','Please add an email address so you get a receipt.',v=>/^\S+@\S+\.\S+$/.test(v)],['tel','Please add a phone number so we can reach you about delivery.',v=>v.replace(/\D/g,'').length>6],['address','Please add your full delivery address.',v=>v.length>5]];
+async function payNow(){
+ const say=t=>{$('pay-error').textContent=t;$('pay-error').hidden=!t},b=$('paynow');say('');
+ const miss=need.find(([i,,ok])=>!ok($(i).value.trim()));
+ if(miss){say(miss[1]);return $(miss[0]).focus()}
+ if(zone===''){say('Please choose where we deliver.');return document.querySelector('[name=zone]').focus()}
+ const note=o=>localStorage.setItem(KEY+'-paid',JSON.stringify({...o,lines:cart.map(l=>[`${l.n} x ${title(l)}`,money(get(l.id).price*l.n)]),delivery:[SHOP.delivery[zone][0],money(fee())],email:$('email').value.trim()}));
+ b.disabled=true;b.textContent='Opening the payment page';
+ try{
+  if(online==='preview'){try{note({ref:'SG-PREVIEW',total:money(sum()+fee()),preview:true})}catch{}location.href='thanks.html#preview';return}
+  const r=await fetch('/api/pay',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({items:cart,delivery:zone,name:$('buyer').value,email:$('email').value,phone:$('tel').value,address:$('address').value,note:$('note').value})}),d=await r.json();
+  if(!r.ok||!d.url)throw Object.assign(new Error(),{say:d.error});
+  try{note(d)}catch{}
+  location.href=d.url;
+ }catch(e){say(e.say||'We could not reach the payment page. You have not been charged. Please try again.');b.disabled=false;link()}
+}
+$('paynow').onclick=payNow;
+// Coming back with the browser's Back button: the button must work again.
+addEventListener('pageshow',e=>{if(e.persisted){$('paynow').disabled=false;link()}});
 
 /* ---------- routine finder ---------- */
 const picks=()=>[...new Set(ROUTINE.flatMap((r,i)=>r.answers[+document.querySelector(`[name=r${i}]:checked`).value][1]))].map(get).filter(p=>p&&!off(p));
@@ -169,7 +206,7 @@ $('q').oninput=$('sort').onchange=$('now').onchange=grid;
 $('pmin').oninput=()=>{if(+$('pmin').value>+$('pmax').value)$('pmin').value=$('pmax').value;slider();grid()};
 $('pmax').oninput=()=>{if(+$('pmax').value<+$('pmin').value)$('pmax').value=$('pmin').value;slider();grid()};
 $('clear').onclick=()=>{clearFilters();grid();$('pmin').focus({preventScroll:true})};slider();
-FIELDS.forEach(i=>$(i).addEventListener('input',()=>{link();save()}));
+FIELDS.forEach(i=>$(i).addEventListener('input',()=>{$('pay-error').hidden=true;link();save()}));
 all('[name=pay]').forEach(r=>r.addEventListener('change',()=>{link();save()}));
 $('send').addEventListener('click',()=>$('sent').hidden=false);
 $('empty').onclick=()=>{cart=[];bag();$('sent').hidden=true;toast('Your bag is empty')};
@@ -190,6 +227,8 @@ all('[data-price]').forEach(x=>{const p=get(x.dataset.price);if(p)x.textContent=
 /* ---------- start ---------- */
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
 grid();plan();bag();
+if(SHOP.payOnline==='preview')openPay('preview');
+else if(SHOP.payOnline)fetch('/api/pay').then(r=>r.json()).then(d=>{if(d.ready)openPay('live')}).catch(()=>{});
 if(!calm)all('main h2:not(.slide h2),#grid .pic').forEach(x=>reveal.observe(x));
 const bar=document.querySelector('header'),tint=()=>bar.classList.toggle('on',scrollY>60);addEventListener('scroll',tint,{passive:true});tint();
 // Front page slide show: moves every 6.5 seconds, waits while a button is hovered or focused, stops with the pause button.

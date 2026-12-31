@@ -16,10 +16,26 @@ Everything the owner changes is in `products.js`:
 
 To use a real photo, put it in `img/` and change the file name in `PRODUCTS`. Portrait photos at 4:5 (such as 720 x 900) fit best.
 
+## Card payments (Pay now)
+
+Customers pay on Paynow's page by Visa, Mastercard or EcoCash. Each paid order is emailed to the shop. It is built and switched off.
+
+Never put a key in this repository, because anyone can read it. Keys go in the host's environment variables:
+
+- `PAYNOW_ID` and `PAYNOW_KEY`: from Paynow, under Integration Keys.
+- `RESEND_KEY`: from resend.com, which sends the order emails.
+- `ORDER_EMAIL`: where paid orders arrive. Until a domain is set up in Resend, this must be the email the Resend account uses.
+- `PAYNOW_TEST_EMAIL`: the Paynow account's own email. Set it only while testing and delete it before going live.
+
+To switch it on: make the products, prices and `delivery` prices in `products.js` real, add the variables, set `payOnline:true`, make one test payment, then ask Paynow to set the account live. The button stays hidden if any variable is missing.
+
+Prices are worked out on the server from `products.js`, so a customer cannot change them in the browser.
+
 ## Files
 
 - `index.html`: the page. `style.css`: the look. `app.js`: how it behaves.
-- `privacy.html` and `404.html`: the privacy and not-found pages.
+- `privacy.html` and `404.html`: the privacy and not-found pages. `thanks.html`: the page after a payment.
+- `api/` and `server/`: the payment step that runs on the server.
 - `vercel.json`: caching and security headers for Vercel.
 
 ## Before launch

@@ -197,3 +197,13 @@ a.add{display:inline-flex;align-items:center}
 .now i{width:24px;height:24px;border:1.5px solid var(--cherry);display:grid;place-items:center}.now input:checked+i{background:var(--red);border-color:var(--red)}.now input:checked+i::after{content:"";width:6px;height:12px;border:solid #fff;border-width:0 2px 2px 0;rotate:45deg;translate:0 -2px}.now input:focus-visible+i{outline:3px solid var(--red);outline-offset:3px}
 #found{margin-left:auto;color:#6e3a41}
 @media(max-width:620px){.price{flex:1 0 100%}#found{margin-left:0}.filter{gap:4px 24px}}
+/* paying online: .pay-on shows when Pay now is switched on, .pay-off when it is not */
+body:not(.online) .pay-on,.online .pay-off{display:none!important}
+.sums{display:grid;grid-template-columns:1fr auto;gap:4px 16px}.btn:disabled{opacity:.7;cursor:default}
+#pay-error{color:var(--pink);font-weight:600}.online .pay #send{justify-self:center;display:inline-flex;align-items:center}.online #copy{display:none}
+.receipt{max-width:640px;padding-block:120px 80px;margin:auto;display:grid;gap:20px;min-height:100svh;align-content:center}.receipt h1{font-size:clamp(42px,7vw,76px)}.receipt p{font-size:18px;max-width:52ch}
+.receipt dl{display:grid;grid-template-columns:1fr auto;gap:0 20px;margin:0;border-top:1px solid var(--cherry)}.receipt dt,.receipt dd{margin:0;padding:12px 0;border-bottom:1px solid #23040a33}.receipt dd{text-align:right}.receipt .sum{font-weight:600;font-size:20px}
+.receipt .go{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}.receipt .btn:hover{background:var(--cherry);color:#fff}
+.f textarea{padding-top:22px;min-height:76px}.receipt dl{gap:0}.receipt dd{padding-left:20px}
+@media(max-height:700px){.online .pay{padding-block:12px;gap:6px}.online .pay small:not(#demo){display:none}}
+.sums span:nth-child(even){text-align:right}

@@ -57,24 +57,29 @@
 <div class="duo gut"><div><h3 data-price="bloom">Bloom eau de parfum</h3><p>Rose, pear and warm musk.</p><button class="btn" type="button" data-view="bloom">See Bloom</button></div><div><h3 data-price="mist">Citrus body mist</h3><p>Orange and mandarin.</p><button class="btn" type="button" data-view="mist">See Citrus</button></div></div></section>
 <section id="how" class="dark"><img src="img/bag.webp" width="900" height="1080" loading="lazy" alt="Red Scent and Glow shopping bag with a lipstick and face cream"><div class="steps"><h2>How to order</h2><ol>
 <li><h3>Fill your bag</h3><p>Choose your products, shades and quantities.</p></li>
-<li><h3>Send it on WhatsApp</h3><p>Your full order is written into the message for you.</p></li>
-<li><h3>We confirm everything</h3><p>Stock and delivery cost, then you pay, mostly by EcoCash.</p></li></ol></div></section>
+<li><h3 class="pay-off">Send it on WhatsApp</h3><p class="pay-off">Your full order is written into the message for you.</p><h3 class="pay-on">Pay securely</h3><p class="pay-on">Card or EcoCash through Paynow. You can still order on WhatsApp if you prefer.</p></li>
+<li><h3>We confirm everything</h3><p class="pay-off">Stock and delivery cost, then you pay, mostly by EcoCash.</p><p class="pay-on">You get a receipt by email, and we message you about delivery.</p></li></ol></div></section>
 <section id="help" class="gut"><h2>Before you buy</h2><div>
-<details open><summary>How do I pay?</summary><p>Mostly by EcoCash. You do not pay on this site: send your order on WhatsApp and we will confirm the total and the EcoCash details there. Never share your EcoCash PIN with anyone, including us.</p></details>
-<details><summary>How much is delivery?</summary><p>It depends on where you are. Add your area to the order and we will confirm the cost before you pay. You can pay for delivery by EcoCash too.</p></details>
+<details open><summary>How do I pay?</summary><p class="pay-on">Tap Pay now in your bag and pay by Visa, Mastercard or EcoCash on Paynow, a Zimbabwean payment company. Your card details go to them and never to us. We will never ask for your card number or your EcoCash PIN.</p><p class="pay-off">Mostly by EcoCash. You do not pay on this site: send your order on WhatsApp and we will confirm the total and the EcoCash details there. Never share your EcoCash PIN with anyone, including us.</p></details>
+<details><summary>How much is delivery?</summary><p class="pay-on">Choose where we deliver in your bag and the price is added before you pay.</p><p class="pay-off">It depends on where you are. Add your area to the order and we will confirm the cost before you pay. You can pay for delivery by EcoCash too.</p></details>
 <details><summary>How do I choose a shade?</summary><p>Tap the colours on a product to see each one. If you are between two, send us a photo in daylight on WhatsApp and we will help you pick.</p></details>
 <details><summary>What if I have sensitive skin?</summary><p>Ask us for the ingredient list before you order. Try a small amount on your inner arm first, and stop using anything that stings or causes a rash.</p></details>
 </div></section></main>
-<footer class="gut dark"><div class="mark"><img src="img/logo.svg" width="1240" height="243" loading="lazy" alt="Scent and Glow"></div><div class="end"><p>Perfume, makeup, skincare, hair care, naturals and candles. <span id="phone"></span><br><a href="privacy.html">Privacy</a></p><a class="btn" id="ask" target="_blank" rel="noopener">Ask us on WhatsApp</a></div></footer>
+<footer class="gut dark"><div class="mark"><img src="img/logo.svg" width="1240" height="243" loading="lazy" alt="Scent and Glow"></div><div class="end"><p>Perfume, makeup, skincare, hair care, naturals and candles. <span id="phone"></span><br><span class="pay-on">Pay by Visa, Mastercard or EcoCash through Paynow.<br></span><a href="privacy.html">Privacy</a></p><a class="btn" id="ask" target="_blank" rel="noopener">Ask us on WhatsApp</a></div></footer>
 
 <dialog id="view" aria-label="Product details"><div id="vin"></div></dialog>
 <dialog id="cart" aria-label="Your bag"><div class="top"><h2>Your bag</h2><button class="x" type="button" data-close>Close</button></div>
 <div class="body"><div id="sent" role="status" hidden>Sent your order on WhatsApp? <button class="x" id="empty" type="button">Empty my bag</button></div><div id="items"></div><div class="f" id="form">
 <label><input id="buyer" autocomplete="name" placeholder=" "><span>Your name</span></label>
-<label><input id="area" placeholder=" "><span>Delivery area: suburb and city</span></label>
+<label class="pay-off"><input id="area" placeholder=" "><span>Delivery area: suburb and city</span></label>
+<label class="pay-on"><input id="email" type="email" autocomplete="email" placeholder=" "><span>Email, for your receipt</span></label>
+<label class="pay-on"><input id="tel" type="tel" autocomplete="tel" placeholder=" "><span>Phone, with country code</span></label>
+<fieldset class="payby pay-on"><legend>Deliver to</legend><div class="pick" id="zones"></div></fieldset>
+<label class="pay-on"><textarea id="address" rows="2" autocomplete="street-address" placeholder=" "></textarea><span>Full delivery address and country</span></label>
 <label><textarea id="note" rows="2" placeholder=" "></textarea><span>Note (optional)</span></label>
-<fieldset class="payby"><legend>I want to pay by</legend><div class="pick"><label><input type="radio" name="pay" value="EcoCash" checked><span>EcoCash</span></label><label><input type="radio" name="pay" value="Another way, please advise"><span>Another way</span></label></div></fieldset></div></div>
-<div class="pay dark" id="pay"><div class="tot"><span>Total before delivery</span><span id="total"></span></div><small>You pay once we confirm your order on WhatsApp.</small>
+<fieldset class="payby pay-off"><legend>I want to pay by</legend><div class="pick"><label><input type="radio" name="pay" value="EcoCash" checked><span>EcoCash</span></label><label><input type="radio" name="pay" value="Another way, please advise"><span>Another way</span></label></div></fieldset></div></div>
+<div class="pay dark" id="pay"><div class="sums pay-on" id="sums"></div><div class="tot"><span id="total-is">Total before delivery</span><span id="total"></span></div><small class="pay-off">You pay once we confirm your order on WhatsApp.</small>
+<p class="pay-on" id="pay-error" role="alert" hidden></p><button class="btn pay-on" id="paynow" type="button">Pay now</button><small class="pay-on">Visa, Mastercard or EcoCash, on Paynow's secure page. We never see your card number.</small>
 <a class="btn" id="send" target="_blank" rel="noopener">Send order on WhatsApp</a>
 <button class="x" id="copy" type="button">Copy order text</button><small id="demo">The shop's WhatsApp number is not set yet. For now, WhatsApp will ask you to choose a contact.</small></div></dialog>
 <dialog id="menu" class="dark" aria-label="Menu"><div class="top"><span class="logo"><img src="img/logo.svg" width="235" height="46" alt="Scent and Glow"></span><button class="x" type="button" data-close>Close</button></div><nav><a href="#shop">Shop</a><a href="#naturals">Naturals</a><a href="#candles">Candles</a><a href="#routine">Routine finder</a><a href="#shades">Lipstick</a><a href="#scent">Fragrance</a><a href="#how">How to order</a><a href="#help">Before you buy</a></nav></dialog>

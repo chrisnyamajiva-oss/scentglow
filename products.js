@@ -3,7 +3,12 @@
 const SHOP={
   name:'Scent and Glow',
   whatsapp:'263778877639',      // full number with country code, digits only
-  currency:'$'
+  currency:'$',
+  // Pay now button (cards and mobile money through Paynow). Turn on only when the products,
+  // prices and delivery prices below are real and Paynow has set the account live. See README.
+  payOnline:false,
+  // Delivery choices shown when paying online: [place, price]. SAMPLE PRICES.
+  delivery:[['Harare',3],['Anywhere else in Zimbabwe',6],['Outside Zimbabwe',35]]
 };
 // How to burn a candle safely, used by every candle below.
 const CARE='Trim the wick short and let the top melt to the edge the first time you light it. Never leave it burning alone, and keep it away from children, pets and curtains.';
@@ -65,3 +70,6 @@ const ROUTINE=[
  {ask:'My hair is',answers:[['Curly or coily',['shampoo','curl']],['Relaxed or straight',['shampoo']],['Skip hair',[]]]},
  {ask:'I want to look',answers:[['Fresh and natural',['found','mist']],['Bold and dressed up',['lip','mascara','bloom']],['Skip makeup',[]]]}
 ];
+
+// Lets the payment server read the same prices. Leave this line as it is.
+if(typeof module!=='undefined')module.exports={SHOP,PRODUCTS};
