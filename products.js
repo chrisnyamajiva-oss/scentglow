@@ -2,7 +2,7 @@
 /* ===== EDIT THE SHOP HERE ===== */
 const SHOP={
   name:'Scent and Glow',
-  whatsapp:'',      // full number with country code, digits only
+  whatsapp:'263778877639',      // full number with country code, digits only
   currency:'$'
 };
 // Each product:
