@@ -25,7 +25,7 @@ To use a real photo, put it in `img/` and change the file name in `PRODUCTS`. Po
 
 - Add the WhatsApp number and the real products, prices and photos.
 - Agree a returns policy and add it to "Before you buy".
-- Once the web address is known, add `og:image` (use `img/share.jpg`), a canonical link and a sitemap.
+- If the shop moves to its own web address, replace `scentglow.vercel.app` in `index.html`, `privacy.html`, `sitemap.xml` and `robots.txt`.
 
 ## Studio images
 
