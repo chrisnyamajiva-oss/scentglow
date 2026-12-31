@@ -9,6 +9,7 @@ It is a plain static site with no build step. To view it, run `python3 -m http.s
 Everything the owner changes is in `products.js`:
 
 - `whatsapp`: the shop number with country code, digits only.
+- `soon:true`: shows Coming soon and a WhatsApp question instead of a price. To start selling, remove it and add a price.
 - `PRODUCTS`: names, sizes, prices, shades, photos, how to use, and what goes well with what. These are samples for now.
 - `soldOut:true` stops orders for a product. `was:12` shows an old price crossed out.
 - `ROUTINE`: which products each answer in the routine finder suggests.

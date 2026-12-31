@@ -5,11 +5,15 @@ const SHOP={
   whatsapp:'263778877639',      // full number with country code, digits only
   currency:'$'
 };
+// How to burn a candle safely, used by every candle below.
+const CARE='Trim the wick short and let the top melt to the edge the first time you light it. Never leave it burning alone, and keep it away from children, pets and curtains.';
 // Each product:
-//   cat: makeup, skin, hair or scent     big: true makes a double-size tile
+//   cat: makeup, skin, hair, scent, natural or candle     big: true makes a double-size tile
 //   img: the photo     more: a second photo (optional)
 //   shades: [name, colour, photo, second photo]
 //   use: how to use it     with: ids of products that go well with it
+//   soon: true shows Coming soon and a WhatsApp question instead of a price. To start selling,
+//         remove soon:true and add a price, for example price:6
 //   was: 12 shows an old price crossed out     soldOut: true stops orders for it
 // To use a real photo, put it in the img folder and change the file name here.
 const PRODUCTS=[
@@ -36,7 +40,23 @@ const PRODUCTS=[
  {id:'mascara',cat:'makeup',name:'Big lash mascara',size:'10 ml',price:9,img:'img/mascara.webp',more:'img/c-mascara.webp',text:'A black mascara with a full, curved brush.',
   use:'Wiggle the brush from the roots to the tips. Let the first coat set before adding another.',with:['lip', 'blush']},
  {id:'lotion',cat:'scent',name:'Shimmer body lotion',size:'250 ml',price:13,img:'img/lotion.webp',more:'img/c-lotion.webp',text:'A body lotion with a soft golden shimmer.',
-  use:'Smooth over arms, legs and shoulders. Let it sink in before you get dressed.',with:['mist', 'curl']}
+  use:'Smooth over arms, legs and shoulders. Let it sink in before you get dressed.',with:['mist', 'curl']},
+ // Naturals. The small line under each name is its local name or what it is made from.
+ {id:'loofah',cat:'natural',big:true,soon:true,name:'Zimbabwean loofah',size:'Chishambo, a natural plant sponge',img:'img/loofah.webp',more:'img/c-loofah.webp',text:'A whole dried loofah gourd with a cord to hang it by. Firm when dry, softer once wet.',
+  use:'Soak it in warm water until it softens, then use it with soap in small circles. Rinse it, hang it up to dry fully and replace it when it wears down. Skip it on broken or sore skin.',with:['soap', 'mafura']},
+ {id:'baobab',cat:'natural',soon:true,name:'Baobab oil',size:'Mawuyu seed oil',img:'img/baobab.webp',more:'img/c-baobab.webp',text:'A golden oil pressed from baobab seeds, for skin and hair.',
+  use:'Warm a few drops in your hands and press into damp skin, or smooth over the ends of your hair. Test a little on your inner arm first.',with:['marula', 'mafura']},
+ {id:'marula',cat:'natural',soon:true,name:'Marula oil',size:'Mapfura kernel oil',img:'img/marula.webp',more:'img/c-marula.webp',text:'An oil from the kernels inside marula fruit, for face and body.',
+  use:'Press a few drops over moisturiser in the evening. Test a little on your inner arm first, and leave it out if you react to nuts until you have asked a doctor.',with:['baobab', 'soap']},
+ {id:'mafura',cat:'natural',soon:true,name:'Mafura butter',size:'Rich seed butter',img:'img/mafura.webp',more:'img/c-mafura.webp',text:'A thick butter from mafura tree seeds, for elbows, heels and hands.',
+  use:'Rub a little between your palms until it melts, then work it into dry patches. Test a little on your inner arm first.',with:['loofah', 'baobab']},
+ {id:'soap',cat:'natural',soon:true,name:'Zumbani soap',size:'Umsuzwane leaf bar',img:'img/soap.webp',more:'img/c-soap.webp',text:'A herbal bar with zumbani, the lemony bush many of us know as tea.',
+  use:'Lather in wet hands or on a loofah, then rinse well. Keep it on a dry dish between washes. Test a little on your inner arm first.',with:['loofah', 'candle-zumbani']},
+ // Candles
+ {id:'candle-zumbani',cat:'candle',soon:true,name:'Zumbani candle',size:'Lemony wild leaf',img:'img/candle-0.webp',more:'img/c-candle-0.webp',text:'Fresh and lemony, like zumbani leaves crushed in your hand.',use:CARE,with:['candle-honey', 'soap']},
+ {id:'candle-pine',cat:'candle',soon:true,name:'Nyanga pine candle',size:'Pine and cool mountain air',img:'img/candle-1.webp',more:'img/c-candle-1.webp',text:'Green pine and eucalyptus, like a cold morning up in Nyanga.',use:CARE,with:['candle-bush', 'mist']},
+ {id:'candle-honey',cat:'candle',soon:true,name:'Wild honey candle',size:'Honey and warm beeswax',img:'img/candle-2.webp',more:'img/c-candle-2.webp',text:'The soft, sweet smell of honeycomb and beeswax.',use:CARE,with:['candle-zumbani', 'mafura']},
+ {id:'candle-bush',cat:'candle',soon:true,name:'Resurrection bush candle',size:'Mufandichimuka, dry herbs',img:'img/candle-3.webp',more:'img/c-candle-3.webp',text:'Warm and herbal, after the bush that looks dead until the rain comes.',use:CARE,with:['candle-pine', 'baobab']}
 ];
 
 // Routine finder: each answer lists the ids of the products it suggests.

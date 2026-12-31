@@ -329,6 +329,167 @@ def near(f,a,k):
 for k in list(J):
     b=k.split('-')[0]
     if b in CU:J['c-'+k]=(near(J[k][0],J[k][1],b),(),P)
+# ---------- naturals and candles
+GRN,OCH,TER='#0f3d22','#d98a1f','#b5431c'
+def pod(col='#7a6a2c',L=.62,R=.33):
+    m=mat('pod',col,.85,sheen=.15,bump=.3);P=[(R*math.sin(t)**.8*(1+.04*math.sin(9*t)),L*(1-math.cos(t))) for t in np.linspace(0.001,pi-.001,40)]
+    o=lathe(P,m,sharp=180)
+    for v in o.data.vertices:
+        a=math.atan2(v.co.y,v.co.x);k=1+.035*math.cos(5*a);v.co.x*=k;v.co.y*=k
+    lathe([(0,2*L-.02),(.035,2*L-.02),(.028,2*L+.2,.02),(0,2*L+.22)],mat('stem','#5a3d22',.8),n=24)
+def fruit(r=.13,col='#c9b93a'):
+    m=mat('fr',col,.5,sub=.15,bump=.06);lathe([(r*math.sin(t),r*(1-math.cos(t))*1.05) for t in np.linspace(.001,pi-.001,28)],m,n=48,sharp=180)
+    lathe([(0,2*r*1.05-.012),(.02,2*r*1.05-.012),(.016,2*r*1.05+.035),(0,2*r*1.05+.035)],mat('stem','#5a3d22',.8),n=16)
+def leaf(loc,rot,L=.5,W=.2,m=None,bend=.25):
+    nu,nv=26,11;v=[]
+    for i in range(nu):
+        t=i/(nu-1);w=W*.5*math.sin(pi*t**.8)**.9+.004
+        for j in range(nv):
+            a=j/(nv-1)*2-1;v.append((a*w,t*L,bend*L*math.sin(pi*t*.8)*.6+.35*abs(a)*w+.01*math.cos(t*40)*abs(a)*W))
+    f=[(i*nv+j,i*nv+j+1,(i+1)*nv+j+1,(i+1)*nv+j) for i in range(nu-1) for j in range(nv-1)]
+    o=obj(v,f,m,sharp=180);o.location=loc;o.rotation_euler=[math.radians(q) for q in rot];d=o.modifiers.new('s','SOLIDIFY');d.thickness=.006;return o
+def leafm():return mat('leaf','#2f7a36',.42,coat=.25,sheen=.2)
+def sprig(n=9,L=1.1,lf=.34,w=.14,seed=1,col=None):
+    rs=np.random.RandomState(seed);m=mat('leaf',col or '#3f8a3e',.45,coat=.2);g=mat('stk','#5c6a2c',.6)
+    c=bpy.data.curves.new('s','CURVE');c.dimensions='3D';c.bevel_depth=.012;sp=c.splines.new('POLY');sp.points.add(19)
+    for i,p in enumerate(sp.points):t=i/19;p.co=(.12*math.sin(t*2.2),t*L,.05+.06*math.sin(t*3),1)
+    o=bpy.data.objects.new('s',c);S.collection.objects.link(o);c.materials.append(g)
+    for i in range(n):
+        t=.12+.85*i/(n-1)
+        for sd in(-1,1):
+            k=1-.5*t;leaf((.12*math.sin(t*2.2),t*L,.05+.06*math.sin(t*3)),(rs.uniform(5,28),rs.uniform(-15,15),-sd*rs.uniform(42,68)),lf*k,w*k,m,rs.uniform(.1,.4))
+    leaf((.12*math.sin(2.2),L,.06),(12,0,-8),lf*.5,w*.5,m)
+def loofah(L=1.7,R=.33,seed=1,n=1500):
+    "a dried luffa: a web of fine fibres over a slightly bent, ribbed tube with three seed channels at the ends"
+    rs=np.random.RandomState(seed);cs=[]
+    for col,share in(('#e2bf7c',.55),('#cfa35a',.3),('#f0d9a6',.15)):
+        c=bpy.data.curves.new('f','CURVE');c.dimensions='3D';c.bevel_depth=.0052;c.bevel_resolution=1;c.materials.append(mat('fib',col,.6,sub=.1));cs.append((c,share))
+    def rad(t,a):
+        e=min(1,min(t,1-t)*7+.42);return R*(e**.6)*(.86+.16*math.sin(pi*t))*(1+.05*math.cos(9*a))
+    def pt(t,a,d):
+        r=rad(t,a)*d;return (r*math.cos(a)+.10*math.sin(pi*t)-.05,r*math.sin(a),t*L,1)
+    def add(P):
+        c=cs[rs.choice(3,p=[.55,.3,.15])][0];s=c.splines.new('POLY');s.points.add(len(P)-1)
+        w=rs.uniform(.6,1.7)
+        for p,q in zip(s.points,P):p.co=q;p.radius=w
+    for i in range(n):
+        k=rs.rand();d=1-abs(rs.normal(0,.09));a=rs.uniform(0,2*pi);t=rs.uniform(0,1);N=rs.randint(9,18)
+        da,dt=((rs.normal(0,.012),rs.choice([-1,1])*rs.uniform(.016,.03)) if k<.42 else (rs.choice([-1,1])*rs.uniform(.07,.13),rs.normal(0,.004)) if k<.8 else (rs.choice([-1,1])*.07,rs.choice([-1,1])*.014))
+        P=[]
+        for j in range(N):
+            if 0<=t<=1:P.append(pt(t,a,d+.02*math.sin(j*1.7+i)))
+            a+=da+rs.normal(0,.03);t+=dt+rs.normal(0,.003)
+        if len(P)>2:add(P)
+    for z in(0.0,1.0):                                   # end web: rings round three channels, and spokes
+        for q in range(3):
+            A=q*2*pi/3+.5;cx,cy=.42*math.cos(A),.42*math.sin(A)
+            for rr in np.linspace(.26,.4,7):
+                rd=rad(z,0);add([((cx+rr*math.cos(b)*(1+.06*math.sin(3*b+rr*30)))*rd-.05,(cy+rr*math.sin(b))*rd,z*L+rs.normal(0,.008),1) for b in np.linspace(0,2*pi,26)])
+        for q in range(110):
+            b=rs.uniform(0,2*pi);rd=rad(z,0);r1,r2=rs.uniform(.75,1),rs.uniform(.6,1);b2=b+rs.uniform(-.6,.6)
+            add([(rd*(r1+(r2-r1)*u)*math.cos(b+(b2-b)*u)-.05,rd*(r1+(r2-r1)*u)*math.sin(b+(b2-b)*u),z*L+rs.normal(0,.01),1) for u in np.linspace(0,1,6)])
+    for c,_ in cs:o=bpy.data.objects.new('f',c);S.collection.objects.link(o)
+    core=mat('core','#a9793a',.9);lathe([(0,.05*L),(R*.5,.05*L,.05),(R*.74,.3*L,.3),(R*.74,.7*L,.3),(R*.5,.95*L,.05),(0,.95*L)],core).location.x=.03
+def cord(z=1.7):
+    c=bpy.data.curves.new('h','CURVE');c.dimensions='3D';c.bevel_depth=.022;sp=c.splines.new('BEZIER');sp.bezier_points.add(3)
+    for p,q in zip(sp.bezier_points,((-.05,0,z-.15),(-.2,-.02,z+.28),(.04,0,z+.5),(.0,0,z-.15))):p.co=q;p.handle_left_type=p.handle_right_type='AUTO'
+    o=bpy.data.objects.new('h',c);S.collection.objects.link(o);c.materials.append(mat('cord','#b8001d',.8,sheen=.5))
+def tag():
+    sq([(0,0,.004),(0,.016,.004)],.26,.17,mat('tag','#fdf0ea',.6),e=30);k=ink('#6b0015')
+    for t,s,y in(('Loofah',.13,.03),('Scent and Glow',.05,-.075)):
+        o=text(t,s,0,k)
+        for v in o.data.vertices:v.co=(v.co.x,v.co.z+y,.019)
+def loof():
+    b=set(S.objects);loofah();cord();group(b)
+    b=set(S.objects);tag();group(b,(.30,-.40,.62),(78,0,10))
+def oil(name,sub,col,glassc='#ffffff'):
+    lathe([(0,0),(.3,0,.05),(.3,1.02,.1),(.13,1.16,.03),(.13,1.24),(0,1.24)],glass(glassc));lathe([(0,.06),(.255,.06,.03),(.255,.94,.04),(0,.94)],mat('ju',col,.08,trans=.12,ior=1.36))
+    cyl(.165,1.2,1.62,mat('wood','#8a4f26',.5,bump=.15),.03);cyl(.168,1.2,1.25,gold(),.006)
+    lathe([(.303,.2),(.3035,.2),(.3035,.78),(.303,.78)],mat('lab','#fdf0ea',.5),cap0=False,cap1=False)
+    k=ink('#12351d');text(name,.145,.6,k,R=.3035);text(sub,.06,.45,k,R=.3035,font='hanken');text('Scent and Glow',.052,.31,k,R=.3035)
+def mafura():jar(.66,.62,mat('tub','#d98a1f',.3,coat=.5),mat('wood','#8a4f26',.5,bump=.15),'Mafura butter',tc='#23040a')
+def soap():
+    m=mat('soap','#b3ae7e',.62,sub=.3,bump=.12);sq([(.05,0,.02),(0,.05,.05),(0,.27,.05),(.06,.32,.03),(.2,.32)],.56,.36,m,e=5)
+    rs=np.random.RandomState(4);d=mat('fleck','#33502a',.7)
+    for i in range(70):
+        x,y=rs.uniform(-.48,.48),rs.uniform(-.3,.3);o=leaf((x,y,.317),(0,0,rs.uniform(0,360)),rs.uniform(.02,.05),.012,d,0)
+    k=ink('#2c4420')
+    for t,s,y in(('Zumbani',.21,.05),('Scent and Glow',.075,-.13)):
+        o=text(t,s,0,k)
+        for v in o.data.vertices:v.co=(v.co.x,v.co.z+y,.3225)
+def soaps():
+    put(soap,loc=(.05,.12,0),rot=(0,0,8));b=set(S.objects);soap();group(b,(-.02,-.1,.325),(0,0,-10))
+def candle(n1,n2,col,wax='#f8e8cf'):
+    g=mat('ves',col,.1,coat=1);r=.46;h=.98
+    lathe([(0,0),(r,0,.06),(r,h,.02),(r-.045,h,.02),(r-.045,.7),(0,.7)],g)
+    lathe([(0,.69),(r-.047,.69),(r-.047,.79,.01),(.1,.775),(0,.77)],mat('wax',wax,.35,sub=.6))
+    cyl(.011,.76,.9,mat('wick','#1a0f0a',.9),.003)
+    f=mat('fl','#ffb347',.5);b=next(x for x in f.node_tree.nodes if x.type=='BSDF_PRINCIPLED');b.inputs['Emission Color'].default_value=(1,.5,.13,1);b.inputs['Emission Strength'].default_value=14
+    lathe([(0,.86),(.022,.88,.015),(.033,.94,.03),(.015,1.03,.03),(0,1.09)],f,n=32,sharp=180)
+    l=bpy.data.lights.new('p','POINT');l.energy=9;l.color=(1,.6,.25);l.shadow_soft_size=.05;o=bpy.data.objects.new('p',l);S.collection.objects.link(o);o.location=(0,0,1.2)
+    lathe([(r+.003,.16),(r+.0035,.16),(r+.0035,.62),(r+.003,.62)],mat('lab','#fdf0ea',.5),cap0=False,cap1=False)
+    k=ink('#23040a');R=r+.0035;z=.46 if n2 else .43
+    text(n1,.15 if len(n1)<9 else .128,z+(.02 if n2 else 0),k,R=R)
+    if n2:text(n2,.128,.345,k,R=R)
+    text('Scent and Glow',.05,.235,k,R=R)
+CN=[('Zumbani','','#1c6b3a'),('Nyanga','pine','#0f4552'),('Wild honey','','#c9761a'),('Resurrection','bush','#9c3114')]
+def lone(col,H,W,fn,*a,seed=1,rot=-10,el=12,fill=.6,k=1,flat=1.0,extra=None):
+    satin(col,seed,flat=flat)
+    if extra:extra()
+    put(fn,*a,rot=(0,0,rot));lights(k);cam((0,0,H*.5),max(H/fill,W/.62*1.25)*85/30,el)
+def x_bao():put(pod,loc=(.52,.12,.0),rot=(0,9,20),sc=.62);leaf((-.55,-.25,.02),(6,0,35),.5,.2,leafm());leaf((-.35,-.42,.02),(8,0,80),.42,.17,leafm())
+def x_mar():
+    for x,y,s in((.5,-.12,1),(.72,.18,1.1),(.47,.3,.95),(-.52,-.2,1.05)):put(fruit,loc=(x,y,0),sc=s,rot=(0,20*x,60*x))
+    leaf((.5,-.4,.02),(8,0,-60),.45,.18,leafm())
+def x_maf():leaf((-.7,-.5,.02),(8,0,-75),.5,.2,leafm());leaf((-.62,-.62,.02),(8,0,-38),.4,.17,leafm())
+def x_zum():put(sprig,8,1.0,.3,.12,3,loc=(.35,-.55,.0),rot=(0,0,62));put(sprig,8,1.0,.3,.12,5,loc=(-.5,-.1,.0),rot=(0,0,-18))
+def x_can(i):
+    if i==0:put(sprig,7,.9,.3,.12,3,loc=(.1,-.62,0),rot=(0,0,-72))
+    elif i==1:
+        m=mat('ndl','#1f5b3a',.5);rs=np.random.RandomState(2)
+        for q in range(60):leaf((.35+.5*q/60,-.5+.25*q/60,.03),(rs.uniform(0,40),0,-60+rs.choice([-1,1])*rs.uniform(20,60)),rs.uniform(.25,.36),.014,m,.1)
+    elif i==2:
+        w=mat('hc','#e39a1e',.3,sub=.3,coat=.4)
+        for a in range(4):
+            for b in range(3):
+                if (a,b) in((0,2),(3,0)):continue
+                x=.4+a*.118+(b%2)*.059;y=-.52+b*.102;lathe([(.052,0),(.066,0),(.066,.13),(.052,.13),(.052,0.02),(0,.02)],w,n=6,at=(x,y,0),sharp=20)
+    else:put(sprig,11,.95,.17,.09,7,'#6f7b34',loc=(.15,-.6,0),rot=(0,0,-70))
+def sc_can(i):
+    a=CN[i];lone((PINK,CHAMP,WN,GRN)[i],1.16,.95,candle,*a,seed=41+i,rot=-4,el=19,fill=.56,k=(.8,.8,1.05,1.0)[i],extra=lambda:x_can(i))
+def sc_loof():
+    satin(TER,51,flat=1.1);b=set(S.objects);loof();group(b,(-.12,0,0),(0,0,-6));put(loofah,.34,.34,9,520,loc=(.62,-.45,.31),rot=(72,0,24),sc=.9)
+    x_=leafm();leaf((-.55,-.5,.02),(8,0,60),.45,.22,x_);lights(1);cam((.1,0,.98),2.85*85/30,12)
+J['loofah']=(sc_loof,(),(900,1080))
+J['baobab']=(lambda:lone(GRN,1.62,.95,oil,'Baobab','seed oil','#ffa81c',seed=42,extra=x_bao,k=1.25),(),P)
+J['marula']=(lambda:lone(TER,1.62,.95,oil,'Marula','kernel oil','#ffd257',seed=43,extra=x_mar),(),P)
+J['mafura']=(lambda:lone(GRN,1.0,1.36,mafura,seed=44,rot=-6,extra=x_maf,k=1.25),(),P)
+J['soap']=(lambda:lone(CHAMP,.75,1.2,soaps,seed=45,rot=-8,el=32,extra=x_zum),(),P)
+for i in range(4):J[f'candle-{i}']=(sc_can,(i,),P)
+def g_nat(dx):
+    put(loof,loc=(dx-.95,.3,0),rot=(0,0,-2),sc=.95);put(oil,'Baobab','seed oil','#ffa81c',loc=(dx-.1,.12,0),rot=(0,0,-4),sc=1.0);put(oil,'Marula','kernel oil','#ffd257',loc=(dx+.62,.42,0),rot=(0,0,-10),sc=.95)
+    put(soaps,loc=(dx-.42,-.8,0),rot=(0,0,0),sc=.56);put(mafura,loc=(dx+.72,-.42,0),rot=(0,0,-10),sc=.62);put(pod,loc=(dx+1.2,.35,0),rot=(0,6,30),sc=.68)
+    for x,y in((.12,-.72),(.3,-.86)):put(fruit,loc=(dx+x,y,0),sc=.8)
+    m=leafm()
+    for x,y,r in((-1.25,-.45,70),(-1.0,-.62,20),(1.1,-.7,-70),(1.25,-.45,-30)):leaf((dx+x,y,.02),(8,0,r),.45,.19,m)
+def sc_nat():
+    satin(OCH,53,w=18,flat=1.8,amp=.18,centre=(0,0),wide=1.8,back=1.8)
+    put(loof,loc=(-1.75,.35,0),rot=(0,0,0),sc=.95);put(oil,'Baobab','seed oil','#ffa81c',loc=(-.85,.1,0),rot=(0,0,4));put(pod,loc=(-.36,.42,0),rot=(0,5,10),sc=.78);put(oil,'Marula','kernel oil','#ffd257',loc=(.12,.2,0),rot=(0,0,-2))
+    for x,y in((.28,-.5),(.02,-.56),(.5,-.36)):put(fruit,loc=(x,y,0),sc=.95)
+    put(mafura,loc=(1.02,.1,0),rot=(0,0,-6),sc=.82);put(soaps,loc=(1.95,.0,0),rot=(0,0,-8),sc=.78);put(sprig,8,1.0,.3,.12,3,loc=(1.5,-.75,0),rot=(0,0,-64))
+    m=leafm()
+    for x,y,r in((-1.2,-.5,60),(-1.35,-.35,20),(.75,-.6,-80)):leaf((x,y,.02),(8,0,r),.45,.19,m)
+    lights(1.05);cam((.08,0,.85),3.0*85/30,13,fs=8)
+def sc_glow():
+    satin('#5a0f10',55,w=18,flat=1.7,amp=.16,centre=(0,0),wide=1.9,back=1.8)
+    for q in range(4):put(candle,*CN[q],loc=((q-1.5)*1.22,.1,0),rot=(0,0,-(q-1.5)*3),sc=1.08)
+    lights(.5);cam((0,0,.72),2.7*85/30,15,fs=8)
+J['nat']=(sc_nat,(),(1800,1000));J['glow']=(sc_glow,(),(1800,900))
+def sc_nat_p():
+    tall(g_nat,GRN,57,1.25);cam((.06,0,2.05),6.15*85/30,9,fs=8)
+J['s-nat']=(wide,(g_nat,GRN,57,1.25),(1800,990));J['s-nat-phone']=(sc_nat_p,(),(860,1720))
+CU.update({'loofah':((-.1,-.3,1.2),1.15,12,18),'baobab':((0,0,.72),1.2,14,-20),'marula':((0,0,.72),1.2,14,20),'mafura':((0,-.2,.45),1.45,24,20),'soap':((0,-.15,.42),1.15,34,-22),'candle':((0,0,.66),1.45,24,10)})
+for k in('loofah','baobab','marula','mafura','soap',*[f'candle-{i}' for i in range(4)]):J['c-'+k]=(near(J[k][0],J[k][1],k.split('-')[0]),(),P)
 def go(n,scale,smp,out):
     reset();f,a,(w,h)=J[n];t=time.time();f(*a)
     S.render.engine='CYCLES';c=S.cycles;c.device='CPU';c.samples=smp;c.use_adaptive_sampling=True;c.adaptive_threshold=.03;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE'

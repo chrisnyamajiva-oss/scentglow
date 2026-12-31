@@ -4,7 +4,7 @@ const $=i=>document.getElementById(i),all=(s,r=document)=>[...r.querySelectorAll
 const KEY='scent-and-glow-bag',calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const money=n=>SHOP.currency+n.toFixed(2);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const CATS=[['all','All'],['makeup','Makeup'],['skin','Skincare'],['hair','Hair care'],['scent','Fragrance and body']];
+const CATS=[['all','All'],['makeup','Makeup'],['skin','Skincare'],['hair','Hair care'],['scent','Fragrance and body'],['natural','Naturals'],['candle','Candles']];
 const FIELDS=['buyer','area','note'];
 const HEART='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.500S3.5 15.5 3.5 9.300A4.6 4.6 0 0 1 12 6.800a4.6 4.6 0 0 1 8.5 2.500c0 6.2-8.5 11.2-8.5 11.200z"/></svg>';
 const tone={};                       // shade showing on each tile
@@ -14,7 +14,8 @@ const get=id=>PRODUCTS.find(p=>p.id===id);
 const photo=(p,s=0,n=0)=>p.shades?p.shades[s][2+n]:n?p.more:p.img;
 const img=(src,alt='')=>`<img src="${esc(src)}" alt="${esc(alt)}" width="720" height="900" loading="lazy">`;
 const pic=(p,s=0)=>img(photo(p,s));
-const cost=p=>money(p.price)+(p.was?`<s aria-label="was ${money(p.was)}">${money(p.was)}</s>`:'');
+const off=p=>p.soldOut||p.soon;      // cannot be ordered
+const cost=p=>p.soon?'Coming soon':money(p.price)+(p.was?`<s aria-label="was ${money(p.was)}">${money(p.was)}</s>`:'');
 const title=l=>{const p=get(l.id);return p.name+(p.shades?` (${p.shades[l.s][0]})`:'')};
 const count=()=>cart.reduce((t,l)=>t+l.n,0),sum=()=>cart.reduce((t,l)=>t+get(l.id).price*l.n,0);
 const items=n=>n+(n===1?' item':' items');
@@ -25,7 +26,7 @@ const state=()=>({cart,saved,f:FIELDS.map(i=>$(i).value),pay:payBy()});
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}};
 const load=d=>{
  if(!d||!Array.isArray(d.cart))return;
- cart=d.cart.filter(l=>{const p=get(l.id);return p&&!p.soldOut&&l.n>0&&(!p.shades||p.shades[l.s])});
+ cart=d.cart.filter(l=>{const p=get(l.id);return p&&!off(p)&&l.n>0&&(!p.shades||p.shades[l.s])});
  saved=(Array.isArray(d.saved)?d.saved:[]).filter(get);
  FIELDS.forEach((i,k)=>$(i).value=d.f?.[k]||'');
  all('[name=pay]').forEach(r=>{if(r.value===d.pay)r.checked=true});
@@ -37,6 +38,7 @@ const order=()=>[`Hi ${SHOP.name}, I would like to order:`,'',
  ...cart.map(l=>`${l.n} x ${title(l)}, ${money(get(l.id).price*l.n)}`),'',
  `Total before delivery: ${money(sum())}`,`Payment: ${payBy()}`,
  ...[['Name','buyer'],['Delivery area','area'],['Note','note']].filter(x=>$(x[1]).value.trim()).map(x=>`${x[0]}: ${$(x[1]).value.trim()}`)].join('\n');
+const when=p=>wa(`Hi ${SHOP.name}, please tell me when ${p.name} is ${p.soon?'available':'back'}.`);
 const TICK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5.5 5.5L20 6.5"/></svg>';
 function toast(t,undo){
  const box=$('toast');box.innerHTML=(undo?'':TICK)+`<span>${esc(t)}</span>`+(undo?'<button type="button">Undo</button>':'');
@@ -65,17 +67,26 @@ const heart=p=>{const on=saved.includes(p.id);return `<button class="heart" type
 const cats=()=>{const list=saved.length?[...CATS,['saved',`Saved (${saved.length})`]]:CATS;$('cats').innerHTML=list.map(c=>`<button type="button" data-cat="${c[0]}" aria-pressed="${c[0]===cat}">${c[1]}</button>`).join('')};
 function tile(p,big){
  const s=tone[p.id]||0,two=photo(p,s,1);
- return `<article class="p${big?' big':''}${p.soldOut?' out':''}"><div class="card"><button class="pic" type="button" data-view="${p.id}" aria-label="View ${esc(p.name)}">${pic(p,s)}${two?img(two):''}</button>${heart(p)}</div><h3>${esc(p.name)}</h3><p class="s">${esc(p.size)}${p.shades?`, <span>${esc(p.shades[s][0])}</span>`:''}</p>${p.shades?`<div class="dots" role="group" aria-label="${esc(p.name)} shade">${p.shades.map((h,i)=>`<button type="button" data-tone="${p.id},${i}" aria-label="${esc(h[0])}" aria-pressed="${i===s}"><i style="background:${esc(h[1])}"></i></button>`).join('')}</div>`:''}<div class="row"><b>${cost(p)}</b>${p.soldOut?'<em>Sold out</em>':`<button class="add" type="button" data-add="${p.id}" aria-label="Add ${esc(p.name)} to bag">Add to bag</button>`}</div></article>`;
+ return `<article class="p${big?' big':''}${p.soldOut?' out':''}${p.soon?' soon':''}"><div class="card"><button class="pic" type="button" data-view="${p.id}" aria-label="View ${esc(p.name)}">${pic(p,s)}${two?img(two):''}</button>${heart(p)}</div><h3>${esc(p.name)}</h3><p class="s">${esc(p.size)}${p.shades?`, <span>${esc(p.shades[s][0])}</span>`:''}</p>${p.shades?`<div class="dots" role="group" aria-label="${esc(p.name)} shade">${p.shades.map((h,i)=>`<button type="button" data-tone="${p.id},${i}" aria-label="${esc(h[0])}" aria-pressed="${i===s}"><i style="background:${esc(h[1])}"></i></button>`).join('')}</div>`:''}<div class="row"><b>${cost(p)}</b>${p.soldOut?'<em>Sold out</em>':p.soon?`<a class="add" target="_blank" rel="noopener" href="${when(p)}" aria-label="Ask us about ${esc(p.name)}">Ask us</a>`:`<button class="add" type="button" data-add="${p.id}" aria-label="Add ${esc(p.name)} to bag">Add to bag</button>`}</div></article>`;
 }
+/* Filters: the price slider takes its ends from the prices in products.js. */
+const PR=PRODUCTS.filter(p=>!p.soon).map(p=>p.price),LO=Math.floor(Math.min(...PR)),HI=Math.ceil(Math.max(...PR));
+for(const i of ['pmin','pmax'])Object.assign($(i),{min:LO,max:HI,step:1,value:i==='pmin'?LO:HI});
+const range=()=>[+$('pmin').value,+$('pmax').value],priced=()=>range()[0]>LO||range()[1]<HI,narrowed=()=>priced()||$('now').checked;
+function filtered(){const [a,b]=range(),byPrice=priced(),now=$('now').checked;return p=>(!byPrice||!p.soon&&p.price>=a&&p.price<=b)&&(!now||!off(p))}
+function slider(){const [a,b]=range(),at=v=>(v-LO)/(HI-LO||1)*100;$('span').textContent=priced()?`${SHOP.currency}${a} to ${SHOP.currency}${b}`:'any';$('range').style.setProperty('--a',at(a)+'%');$('range').style.setProperty('--b',at(b)+'%');$('pmin').style.zIndex=at(a)>50?2:1;
+ $('pmin').setAttribute('aria-valuetext',SHOP.currency+a);$('pmax').setAttribute('aria-valuetext',SHOP.currency+b)}
+function clearFilters(){$('pmin').value=LO;$('pmax').value=HI;$('now').checked=false;slider()}
 function grid(){
  if(cat==='saved'&&!saved.length)cat='all';
  cats();
- const q=$('q').value.trim().toLowerCase(),o=$('sort').value,front=cat==='all'&&!q&&!o;
- const words=p=>(p.name+' '+p.text+' '+CATS.find(c=>c[0]===p.cat)[1]+' '+(p.shades||[]).map(h=>h[0]).join(' ')).toLowerCase();
- const list=PRODUCTS.filter(p=>(cat==='all'||p.cat===cat||cat==='saved'&&saved.includes(p.id))&&q.split(/\s+/).every(w=>words(p).includes(w)));
- if(o)list.sort((x,y)=>o==='lo'?x.price-y.price:o==='hi'?y.price-x.price:x.name.localeCompare(y.name));
+ const q=$('q').value.trim().toLowerCase(),o=$('sort').value,front=cat==='all'&&!q&&!o&&!narrowed();
+ const words=p=>(p.name+' '+p.text+' '+p.size+' '+CATS.find(c=>c[0]===p.cat)[1]+' '+(p.shades||[]).map(h=>h[0]).join(' ')).toLowerCase();
+ const near=filtered(),list=PRODUCTS.filter(p=>near(p)&&(cat==='all'||p.cat===cat||cat==='saved'&&saved.includes(p.id))&&q.split(/\s+/).every(w=>words(p).includes(w)));
+ if(o)list.sort((x,y)=>o==='lo'?(x.price??1e9)-(y.price??1e9):o==='hi'?(y.price??-1)-(x.price??-1):x.name.localeCompare(y.name));
  $('grid').innerHTML=list.map(p=>tile(p,p.big&&front)).join('')+(front?`<aside class="help dark"><h3>Not sure which shade is yours?</h3><p>Send us a photo in daylight and we will help you pick.</p><a class="btn" target="_blank" rel="noopener" href="${wa(`Hi ${SHOP.name}, please help me choose a shade.`)}">Ask on WhatsApp</a></aside>`:'')
-  ||'<p>Nothing matches that search. Try another word or choose All.</p>';
+  ||'<p>Nothing matches. Try another word, a wider price or a different category.</p>';
+ $('found').textContent=list.length+(list.length===1?' product':' products');$('clear').hidden=!narrowed();
 }
 function keep(id){
  saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
@@ -94,9 +105,9 @@ function view(){
 <h2>${esc(p.name)}</h2><p>${esc(p.text)}</p><p>${esc(p.size)}</p>
 ${p.shades?`<div class="sh" role="group" aria-label="Shade">${p.shades.map((s,i)=>`<button type="button" data-shade="${i}" aria-pressed="${i===shade}"><i style="background:${esc(s[1])}"></i>${esc(s[0])}</button>`).join('')}</div>`:''}
 <b class="row">${cost(p)}</b>
-${p.soldOut?`<a class="btn" target="_blank" rel="noopener" href="${wa(`Hi ${SHOP.name}, please tell me when ${p.name} is back.`)}">Sold out: ask when it is back</a>`:`<div class="buy"><div class="qty"><button type="button" data-n="-1" aria-label="One fewer">−</button><span id="n" aria-live="polite">${qty}</span><button type="button" data-n="1" aria-label="One more">+</button></div><button class="btn" type="button" data-add="${p.id}">Add to bag</button></div>`}
+${off(p)?`<a class="btn" target="_blank" rel="noopener" href="${when(p)}">${p.soon?'Tell me when it arrives':'Sold out: ask when it is back'}</a>`:`<div class="buy"><div class="qty"><button type="button" data-n="-1" aria-label="One fewer">−</button><span id="n" aria-live="polite">${qty}</span><button type="button" data-n="1" aria-label="One more">+</button></div><button class="btn" type="button" data-add="${p.id}">Add to bag</button></div>`}
 ${p.use?`<details><summary>How to use it</summary><p>${esc(p.use)}</p></details>`:''}
-${pairs.length?`<div class="pair"><h3>Goes well with</h3><div>${pairs.map(x=>`<button type="button" data-view="${x.id}"><span class="pic">${pic(x,tone[x.id]||0)}</span><span>${esc(x.name)}<br>${money(x.price)}</span></button>`).join('')}</div></div>`:''}</div>`;
+${pairs.length?`<div class="pair"><h3>Goes well with</h3><div>${pairs.map(x=>`<button type="button" data-view="${x.id}"><span class="pic">${pic(x,tone[x.id]||0)}</span><span>${esc(x.name)}<br>${cost(x)}</span></button>`).join('')}</div></div>`:''}</div>`;
  const box=$('vin').querySelector('.reel');
  box.addEventListener('scroll',()=>{const at=Math.round(box.scrollLeft/box.clientWidth);all('[data-shot]').forEach((b,i)=>b.setAttribute('aria-current',i===at))},{passive:true});
 }
@@ -124,7 +135,7 @@ box.addEventListener('touchend',end);box.addEventListener('touchcancel',()=>{dx=
 function link(){$('total').textContent=money(sum());$('send').href=wa(order())}
 
 /* ---------- routine finder ---------- */
-const picks=()=>[...new Set(ROUTINE.flatMap((r,i)=>r.answers[+document.querySelector(`[name=r${i}]:checked`).value][1]))].map(get).filter(p=>p&&!p.soldOut);
+const picks=()=>[...new Set(ROUTINE.flatMap((r,i)=>r.answers[+document.querySelector(`[name=r${i}]:checked`).value][1]))].map(get).filter(p=>p&&!off(p));
 $('ask-me').innerHTML=ROUTINE.map((r,i)=>`<fieldset><legend>${esc(r.ask)}</legend><div class="pick">${r.answers.map((a,k)=>`<label><input type="radio" name="r${i}" value="${k}"${k?'':' checked'}><span>${esc(a[0])}</span></label>`).join('')}</div></fieldset>`).join('');
 function plan(){
  const list=picks(),t=list.reduce((a,p)=>a+p.price,0);
@@ -136,7 +147,7 @@ $('ask-me').addEventListener('change',plan);
 document.addEventListener('click',e=>{
  if(e.target.tagName==='DIALOG')return e.target.close();
  const b=e.target.closest('[data-cat],[data-tone],[data-view],[data-add],[data-shade],[data-shot],[data-save],[data-n],[data-q],[data-plan],[data-bag],[data-close],#share');if(!b)return;const d=b.dataset;
- if(d.cat){cat=d.cat;$('q').value='';grid();if(b.tagName==='BUTTON')$('cats').querySelector(`[data-cat="${cat}"]`).focus({preventScroll:true})}
+ if(d.cat){cat=d.cat;$('q').value='';if(b.tagName!=='BUTTON')clearFilters();grid();if(b.tagName==='BUTTON')$('cats').querySelector(`[data-cat="${cat}"]`).focus({preventScroll:true})}
  else if(d.save)keep(d.save);
  else if(d.view)show(d.view,d.s?+d.s:undefined);
  else if(d.tone){const [id,i]=d.tone.split(','),p=get(id),c=b.closest('.p');tone[id]=+i;all('.pic img',c).forEach((m,k)=>m.src=photo(p,+i,k));c.querySelector('.s span').textContent=p.shades[i][0];all('[data-tone]',c).forEach(x=>x.setAttribute('aria-pressed',x===b));plan()}
@@ -154,7 +165,10 @@ async function share(){const u=location.href.split('#')[0]+'#'+open.id,data={tit
  try{if(navigator.share)await navigator.share(data);else{await navigator.clipboard.writeText(u);$('share').textContent='Link copied'}}catch(e){if(e.name!=='AbortError')$('share').textContent='Could not share'}}
 $('menu-open').onclick=()=>$('menu').showModal();
 $('menu').querySelector('nav').onclick=e=>{const t=e.target.closest('a');if(!t)return;e.preventDefault();$('menu').close();document.querySelector(t.hash).scrollIntoView({behavior:calm?'auto':'smooth'})};
-$('q').oninput=$('sort').onchange=grid;
+$('q').oninput=$('sort').onchange=$('now').onchange=grid;
+$('pmin').oninput=()=>{if(+$('pmin').value>+$('pmax').value)$('pmin').value=$('pmax').value;slider();grid()};
+$('pmax').oninput=()=>{if(+$('pmax').value<+$('pmin').value)$('pmax').value=$('pmin').value;slider();grid()};
+$('clear').onclick=()=>{clearFilters();grid();$('pmin').focus({preventScroll:true})};slider();
 FIELDS.forEach(i=>$(i).addEventListener('input',()=>{link();save()}));
 all('[name=pay]').forEach(r=>r.addEventListener('change',()=>{link();save()}));
 $('send').addEventListener('click',()=>$('sent').hidden=false);
@@ -167,7 +181,11 @@ $('demo').hidden=!!SHOP.whatsapp;$('phone').textContent=SHOP.whatsapp?'WhatsApp 
 {const o=[1,0,2,3,4],sh=get('lip')?.shades;
 if(sh){$('pick').innerHTML=o.map(i=>`<button type="button" tabindex="-1" data-view="lip" data-s="${i}"></button>`).join('');
 $('names').innerHTML=o.map(i=>`<button type="button" data-view="lip" data-s="${i}">${esc(sh[i][0])}</button>`).join('')}}
-all('[data-price]').forEach(x=>{const p=get(x.dataset.price);if(p)x.textContent=`${p.name}, ${money(p.price)}`});
+// Naturals and candles: tap a product in the picture, or its name below it.
+for(const c of ['natural','candle']){const l=PRODUCTS.filter(p=>p.cat===c),box=$(c+'s');if(!l.length){box.hidden=true;continue}
+ box.style.setProperty('--n',l.length);box.querySelector('.over').innerHTML=l.map(p=>`<button type="button" tabindex="-1" data-view="${p.id}"></button>`).join('');
+ box.querySelector('.under').innerHTML=l.map(p=>`<button type="button" data-view="${p.id}"><strong>${esc(p.name.replace(/ candle$/,''))}</strong><small>${esc(p.size)}</small></button>`).join('')}
+all('[data-price]').forEach(x=>{const p=get(x.dataset.price);if(p)x.textContent=`${p.name}, ${p.soon?'coming soon':money(p.price)}`});
 
 /* ---------- start ---------- */
 try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
