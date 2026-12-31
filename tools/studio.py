@@ -283,6 +283,52 @@ for n,g,col,seed,k in(('lips',g_lips,PINK,21,1),('skin',g_skin,CHAMP,22,1),('hai
 def g_hair_p(dx):
     put(shampoo,loc=(dx-.56,.3,0),rot=(0,0,4),sc=.96);put(curl,loc=(dx+.5,-.4,0),rot=(0,0,-8),sc=.86)
 J['s-hair-phone']=(tall,(g_hair_p,WN,23,1.3),(860,1720))
+
+# ---------- close-ups, petals, shopping bag
+def close(tgt,dist,el=14,az=16,fs=3.2):return lambda:cam(tgt,dist*85/30,el,az,fs=fs)
+def petal(loc,rot,sc,m,seed):
+    rs=np.random.RandomState(seed);nu,nv=14,18;v=[];c1,c2=rs.uniform(.25,.6),rs.uniform(-.3,.3)
+    for i in range(nu):
+        for j in range(nv):
+            a=j/(nv-1)*2-1;t=i/(nu-1);w=math.sin(pi*min(.98,t*.82+.1))**.75*.5;x=a*w;y=t-.5
+            v.append((x,y+.06*abs(a)*t,c1*(x*x*1.6+y*y)+c2*x*y+.03*math.sin(6*a+c1*9)*t))
+    f=[(i*nv+j,i*nv+j+1,(i+1)*nv+j+1,(i+1)*nv+j) for i in range(nu-1) for j in range(nv-1)]
+    o=obj(v,f,m,sharp=180);o.location=loc;o.rotation_euler=rot;o.scale=(sc,)*3
+    d=o.modifiers.new('s','SOLIDIFY');d.thickness=.008;return o
+def petals(cx,seed=3,n=34,spread=1.9,avoid=()):
+    rs=np.random.RandomState(seed);ms=[mat('pet',c,.42,sub=.2,sheen=.5) for c in('#c4082c','#a80020','#e0305a')];k=0;done=0
+    while done<n and k<900:
+        k+=1;x,y=cx+rs.normal(0,spread),rs.uniform(-1.5,1.0)
+        if any(math.hypot(x-a,y-b)<r for a,b,r in avoid):continue
+        petal((x,y,.05+rs.uniform(0,.04)),(rs.uniform(-.3,.3)+(pi if rs.rand()<.3 else 0),rs.uniform(-.3,.3),rs.uniform(0,6.28)),rs.uniform(.2,.34),ms[done%3],k);done+=1
+def sc_scent():
+    satin(PINK,31,w=18,flat=1.6,amp=.2,centre=(0,0),wide=1.7,back=1.8)
+    put(bloom,loc=(-1.05,.2,0),rot=(0,0,10),sc=1.2);put(mist,loc=(1.15,.2,0),rot=(0,0,-8),sc=1.0)
+    petals(0,avoid=((-1.05,.2,.85),(1.15,.2,.4)));lights(1.05);cam((0,0,1.0),3.35*85/30,11,fs=8)
+def carrier():
+    w,d,h=.72,.34,1.75;m=mat('bagp','#8a0018',.45,coat=.15);g=gold()
+    sq([(0,0),(0,h)],w,d,m,e=40,n=320,cap1=False);sq([(.02,h-.05),(.02,h-.049)],w,d,mat('in','#3a0009',.7),e=40,n=320)
+    foil=mat('foil','#f3cf8e',.35,.8);text('Scent',.36,1.08,foil,y=d,off=.006);text('and Glow',.27,.76,foil,y=d,off=.006)
+    for yy in(-d+.03,d-.03):
+        c=bpy.data.curves.new('h','CURVE');c.dimensions='3D';c.bevel_depth=.022;c.bevel_resolution=4;sp=c.splines.new('BEZIER');sp.bezier_points.add(2)
+        for p,(x,z) in zip(sp.bezier_points,((-.3,h-.04),(0,h+.52),(.3,h-.04))):p.co=(x,yy,z);p.handle_left_type=p.handle_right_type='AUTO'
+        o=bpy.data.objects.new('h',c);S.collection.objects.link(o);c.materials.append(g)
+def sc_bag():
+    satin(PINK,33,flat=1.5,wide=1.3);put(carrier,loc=(-.12,.35,0),rot=(0,0,-14),sc=1.05);put(lipstick,LIP[0],loc=(.98,-.35,0),rot=(0,0,-6),sc=.8);put(cream,loc=(-.72,-.62,0),rot=(0,0,8),sc=.62)
+    petals(0,seed=8,n=9,spread=1.0,avoid=((-.12,.35,.95),(.98,-.35,.3),(-.72,-.62,.5)));lights(1.05);cam((.08,0,1.12),3.3*85/30,10,fs=8)
+J['scent']=(sc_scent,(),(1800,1000));J['bag']=(sc_bag,(),(900,1080))
+_cam=cam
+CU={'bloom':((0,-.2,.78),1.35,14,-22),'serum':((0,0,1.02),1.15,16,20),'curl':((0,-.2,.5),1.5,24,-20),'cream':((0,-.2,.34),1.25,24,20),'found':((0,0,1.0),1.15,14,-22),'shampoo':((0,0,1.45),1.35,13,22),'mist':((0,0,1.25),1.25,13,-20),'blush':((0,-.1,.2),.98,34,-20),'wash':((0,0,1.0),1.3,13,22),'lotion':((0,0,1.3),1.35,13,-20),'lip':((-.2,0,1.12),1.05,15,-24),'mascara':((.02,0,1.4),1.2,12,14)}
+def near(f,a,k):
+    def go_():
+        global cam
+        t,d,el,az=CU[k];cam=lambda *x,**y:_cam(t,d*85/30,el,az,fs=4)
+        try:f(*a)
+        finally:cam=_cam
+    return go_
+for k in list(J):
+    b=k.split('-')[0]
+    if b in CU:J['c-'+k]=(near(J[k][0],J[k][1],b),(),P)
 def go(n,scale,smp,out):
     reset();f,a,(w,h)=J[n];t=time.time();f(*a)
     S.render.engine='CYCLES';c=S.cycles;c.device='CPU';c.samples=smp;c.use_adaptive_sampling=True;c.adaptive_threshold=.03;c.use_denoising=True;c.denoiser='OPENIMAGEDENOISE'

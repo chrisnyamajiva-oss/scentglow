@@ -6,12 +6,26 @@ It is a plain static site with no build step. To view it, run `python3 -m http.s
 
 ## Changing the shop
 
-Everything is in `index.html`, under `EDIT THE SHOP HERE`:
+Everything the owner changes is in `products.js`:
 
 - `whatsapp`: the shop number with country code, digits only. It is still blank.
-- `PRODUCTS`: names, sizes, prices, shades and photo files. These are samples for now.
+- `PRODUCTS`: names, sizes, prices, shades, photos, how to use, and what goes well with what. These are samples for now.
+- `soldOut:true` stops orders for a product. `was:12` shows an old price crossed out.
+- `ROUTINE`: which products each answer in the routine finder suggests.
 
 To use a real photo, put it in `img/` and change the file name in `PRODUCTS`. Portrait photos at 4:5 (such as 720 x 900) fit best.
+
+## Files
+
+- `index.html`: the page. `style.css`: the look. `app.js`: how it behaves.
+- `privacy.html` and `404.html`: the privacy and not-found pages.
+- `vercel.json`: caching and security headers for Vercel.
+
+## Before launch
+
+- Add the WhatsApp number and the real products, prices and photos.
+- Agree a returns policy and add it to "Before you buy".
+- Once the web address is known, add `og:image` (use `img/share.jpg`), a canonical link and a sitemap.
 
 ## Studio images
 

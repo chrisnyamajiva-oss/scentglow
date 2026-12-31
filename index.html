@@ -1,95 +1,32 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <title>Scent and Glow</title>
-<meta name="claude:search" content="Online cosmetics shop for Scent and Glow, selling makeup, skincare, hair care, fragrance and body products. Shoppers browse, pick shades, fill a bag and send the order by WhatsApp. Deep red campaign look with satin, glass bottles and lipsticks. Also: beauty store, ecommerce storefront, catalogue.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<style>
-@font-face{font-family:Bodoni;src:url(font/bodoni.woff2);font-weight:400 900;font-display:swap}
-@font-face{font-family:Hanken;src:url(font/hanken.woff2);font-weight:100 900;font-display:swap}
-:root{--red:#c3001f;--wine:#6b0015;--cherry:#23040a;--blush:#f9dfdd;--pink:#f3b3bd;--ease:cubic-bezier(.23,1,.32,1)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:71px}
-body{margin:0;color-scheme:light;background:var(--blush);color:var(--cherry);font:16px/1.55 Hanken,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Bodoni,Didot,serif;font-weight:500;line-height:1.02;margin:0;letter-spacing:-.015em;text-wrap:balance}
-h2{font-size:clamp(36px,5.6vw,76px)}p{margin:0}img{display:block;max-width:100%}
-button,input,select,textarea{font:inherit;color:inherit;border-radius:0}button{cursor:pointer;background:none;border:0;padding:0}a{color:inherit}
-.gut{padding-inline:max(4vw,16px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:12px 30px;background:var(--red);color:#fff;font-weight:600;text-decoration:none;transition:background-color .2s,color .2s,transform .16s var(--ease)}
-.btn:hover{background:#fff;color:var(--cherry)}.btn:active{transform:scale(.97)}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}.dark :focus-visible{outline-color:var(--pink)}
-[hidden]{display:none!important}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
-</style></head><body>
-
-<style>
-header{position:fixed;inset:0 0 auto;z-index:5;display:flex;align-items:center;gap:30px;height:72px;color:#fff;transition:background-color .3s}
-header.on{background:var(--cherry)}
-.logo{font:500 25px/1 Bodoni,Didot,serif;text-decoration:none;margin-right:auto;letter-spacing:-.01em}
-header nav{display:flex;gap:30px}header nav a{text-decoration:none;padding:12px 0;background:linear-gradient(#fff,#fff) 0 80%/0 1px no-repeat;transition:background-size .3s var(--ease)}header nav a:hover{background-size:100% 1px}
-#bag{min-height:44px;padding:0 4px;font-weight:600}
-@media(max-width:640px){header nav{display:none}}
-.hero{position:relative;height:min(100svh,60vw);min-height:600px;color:#fff;background:var(--wine);overflow:hidden;touch-action:pan-y;transition:color .5s}
-.slide{position:absolute;inset:0;display:flex;align-items:center;opacity:0;visibility:hidden;transition:opacity 1s,visibility 0s 1s}
-.slide.on{opacity:1;visibility:visible;z-index:1;transition:opacity 1s}
-.slide picture{position:absolute;inset:0}.slide img{width:100%;height:100%;object-fit:cover;object-position:96% 50%;transform:scale(1.07);transform-origin:75% 60%;transition:transform 8s cubic-bezier(.2,.6,.3,1)}
-.slide.on img{transform:none}
-.say{position:relative;max-width:min(47vw,680px);padding-top:40px}
-.say>*{opacity:0;transform:translateY(22px);transition:opacity .3s,transform .3s}
-.on .say>*{opacity:1;transform:none;transition:opacity .8s .35s,transform .9s var(--ease) .35s}.on .say>:nth-child(2){transition-delay:.47s}.on .say>:nth-child(3){transition-delay:.59s}
-.say h1,.say h2{font-size:clamp(46px,7.2vw,108px);line-height:.94}.say p{font-size:18px;max-width:34ch;margin:24px 0 32px}
-.say .btn{background:#fff;color:var(--cherry)}.say .btn:hover{background:var(--cherry);color:#fff}
-.ink{color:var(--cherry)}.ink .say .btn{background:var(--red);color:#fff}.ink .say .btn:hover{background:var(--cherry)}.ink :focus-visible{outline-color:var(--red)}
-header.ink:not(.on){color:var(--cherry)}header.ink:not(.on) nav a{background-image:linear-gradient(var(--cherry),var(--cherry))}
-.ctl{position:absolute;z-index:2;left:max(4vw,16px);bottom:18px;display:flex;align-items:center;margin-left:-8px}
-.ctl button{height:44px;padding:0 5px}.ctl .bar{width:54px}.ctl .bar i{display:block;height:3px;background:color-mix(in srgb,currentColor 35%,transparent);overflow:hidden}
-.ctl .bar i::after{content:"";display:block;height:100%;background:currentColor;transform:scaleX(0);transform-origin:0 50%}
-.ctl [aria-current=true] i::after{transform:none}.play .ctl [aria-current=true] i::after{animation:fill 6.5s linear}.hold .ctl i::after{animation-play-state:paused!important}
-@keyframes fill{from{transform:scaleX(0)}}
-#pause{width:44px;display:grid;place-items:center;margin-left:4px}#pause svg{width:16px;height:16px;fill:currentColor}
-@media(max-width:760px){.hero{height:min(100svh,820px);min-height:740px}.slide{align-items:flex-start}.slide img{object-position:50% 100%;transform-origin:50% 80%}.say{max-width:none;padding-top:104px}.say p{margin:16px 0 22px;font-size:17px}}
-@media(min-width:761px) and (max-width:1023px){.say{max-width:36vw}.say h1,.say h2{font-size:5.4vw}.say p{font-size:16px}}
-@media(max-width:385px){.say h1,.say h2{font-size:41px}}
-@media(prefers-reduced-motion:reduce){.slide img,.say>*{transform:none}}
-</style>
+<meta name="claude:search" content="Online cosmetics shop for Scent and Glow, selling makeup, skincare, hair care, fragrance and body products. Shoppers browse, pick shades, save favourites, find a routine, fill a bag and send the order by WhatsApp. Red satin campaign look with a slide show. Also: beauty store, ecommerce storefront, catalogue.">
+<meta name="description" content="Perfume, makeup, skincare and hair care. Fill your bag, order on WhatsApp and pay by EcoCash.">
+<meta property="og:title" content="Scent and Glow"><meta property="og:type" content="website">
+<meta property="og:description" content="Perfume, makeup, skincare and hair care. Order on WhatsApp and pay by EcoCash.">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#a80017">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"Scent and Glow","description":"Perfume, makeup, skincare and hair care, ordered on WhatsApp.","paymentAccepted":"EcoCash"}</script>
+<link rel="icon" href="img/icon-192.png"><link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" href="font/bodoni.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<a class="skip" href="#shop">Skip to the products</a>
 <header class="gut dark"><a class="logo" href="#top">Scent and Glow</a>
-<nav aria-label="Main"><a href="#shop">Shop</a><a href="#shades">Lipstick</a><a href="#how">How to order</a></nav>
-<button id="bag" type="button">Bag (<span id="count">0</span>)</button></header>
+<nav aria-label="Main"><a href="#shop">Shop</a><a href="#routine">Routine finder</a><a href="#shades">Lipstick</a><a href="#how">How to order</a></nav>
+<button id="menu-open" type="button">Menu</button><button id="bag" type="button" data-bag>Bag (<span id="count">0</span>)</button></header>
 <main id="top">
 <section class="hero dark" aria-roledescription="carousel" aria-label="Featured">
 <div class="slide gut on" role="group" aria-roledescription="slide" aria-label="1 of 4"><picture><source media="(max-width:760px)" srcset="img/hero-phone.webp"><img src="img/hero.webp" width="1800" height="990" alt="Perfume, lipstick, serum and face cream on red satin" fetchpriority="high"></picture>
 <div class="say"><h1>Wear something they remember</h1><p>Perfume, makeup, skincare and hair care. Fill your bag and order on WhatsApp.</p><a class="btn" href="#shop" data-cat="all">Shop the collection</a></div></div>
-<div class="slide gut ink" role="group" aria-roledescription="slide" aria-label="2 of 4"><picture><source media="(max-width:760px)" srcset="img/s-lips-phone.webp"><img src="img/s-lips.webp" width="1800" height="990" alt="Four open lipsticks and a pressed blush on pink satin" fetchpriority="low"></picture>
+<div class="slide gut ink" role="group" aria-roledescription="slide" aria-label="2 of 4"><picture><source media="(max-width:760px)" data-srcset="img/s-lips-phone.webp"><img data-src="img/s-lips.webp" width="1800" height="990" alt="Four open lipsticks and a pressed blush on pink satin" fetchpriority="low"></picture>
 <div class="say"><h2>Lips that do the talking</h2><p>Velvet lipstick in five shades, creamy to put on and soft matte to wear.</p><a class="btn" href="#shop" data-cat="makeup">Shop makeup</a></div></div>
-<div class="slide gut ink" role="group" aria-roledescription="slide" aria-label="3 of 4"><picture><source media="(max-width:760px)" srcset="img/s-skin-phone.webp"><img src="img/s-skin.webp" width="1800" height="990" alt="Gel cleanser, moisturiser and vitamin C serum on champagne satin" fetchpriority="low"></picture>
+<div class="slide gut ink" role="group" aria-roledescription="slide" aria-label="3 of 4"><picture><source media="(max-width:760px)" data-srcset="img/s-skin-phone.webp"><img data-src="img/s-skin.webp" width="1800" height="990" alt="Gel cleanser, moisturiser and vitamin C serum on champagne satin" fetchpriority="low"></picture>
 <div class="say"><h2>Glow starts with skin</h2><p>A gentle cleanser, a daily serum and a cream that sits well under makeup.</p><a class="btn" href="#shop" data-cat="skin">Shop skincare</a></div></div>
-<div class="slide gut" role="group" aria-roledescription="slide" aria-label="4 of 4"><picture><source media="(max-width:760px)" srcset="img/s-hair-phone.webp"><img src="img/s-hair.webp" width="1800" height="990" alt="Moisture shampoo and curl butter on wine satin" fetchpriority="low"></picture>
+<div class="slide gut" role="group" aria-roledescription="slide" aria-label="4 of 4"><picture><source media="(max-width:760px)" data-srcset="img/s-hair-phone.webp"><img data-src="img/s-hair.webp" width="1800" height="990" alt="Moisture shampoo and curl butter on wine satin" fetchpriority="low"></picture>
 <div class="say"><h2>Soft curls, all week</h2><p>A gentle wash and a rich butter for curls, coils and twist-outs.</p><a class="btn" href="#shop" data-cat="hair">Shop hair care</a></div></div>
 <div class="ctl"></div></section>
 
-<style>
-#shop{padding-block:clamp(56px,8vw,120px)}
-.head{display:grid;gap:22px;margin-bottom:34px}
-#cats{display:flex;flex-wrap:wrap;gap:4px 30px}
-#cats button{min-height:44px;font-size:18px;color:#6e3a41;border-bottom:2px solid transparent}#cats button:hover{color:var(--red)}
-#cats button[aria-pressed=true]{color:var(--cherry);font-weight:600;border-color:var(--red)}
-.find{display:flex;gap:26px;flex-wrap:wrap}
-.find input,.find select,.f input,.f textarea{min-height:48px;border:0;border-bottom:1px solid var(--cherry);background:transparent;padding:8px 2px;width:100%;appearance:none}
-.find input{flex:1 1 240px;width:auto}.find select{flex:0 1 200px;width:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2323040a' stroke-width='1.5'/%3E%3C/svg%3E") right 4px center no-repeat}
-::placeholder{color:#7d4b52;opacity:1}
-#grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 14px}
-.p{display:flex;flex-direction:column}
-.pic{display:block;width:100%;aspect-ratio:4/5;overflow:hidden;background:var(--pink)}
-.pic img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}.pic:hover img{transform:scale(1.05)}
-.p h3{font-size:23px;margin-top:16px;line-height:1.12}.p .s{font-size:14px;margin-top:4px;color:#6e3a41}
-.dots{display:flex;gap:0;margin:4px 0 0 -9px}.dots button{width:36px;height:40px;display:grid;place-items:center}.dots i{width:18px;height:18px;border-radius:50%;box-shadow:0 0 0 2px var(--blush),0 0 0 3px transparent}.dots [aria-pressed=true] i{box-shadow:0 0 0 2px var(--blush),0 0 0 3.5px var(--cherry)}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:8px}.row b{font-size:18px;font-weight:600}
-.add{min-height:44px;padding:0 2px;font-weight:600;color:var(--red);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}.add:hover{text-decoration-thickness:2px}
-.big{grid-column:span 2;grid-row:span 2}.big .pic{flex:1;aspect-ratio:auto;min-height:300px}.big h3{font-size:clamp(28px,3.2vw,44px)}
-@media(max-width:960px){#grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px 12px}.big{grid-row:auto}.big .pic{flex:none;aspect-ratio:1/1.05}}
-@media(max-width:420px){.p h3{font-size:20px}.big h3{font-size:30px}}
-.help{grid-column:span 2;background:var(--red);color:#fff;padding:clamp(28px,4vw,60px);display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:16px;min-height:320px}.help h3{font-size:clamp(34px,4.2vw,60px)}.help p{font-size:18px;max-width:32ch}.help .btn{background:#fff;color:var(--cherry);margin-top:10px}.help .btn:hover{background:var(--cherry);color:#fff}
-.note{font-size:14px;margin-top:40px;color:#6e3a41}
-</style>
 <section id="shop" class="gut"><div class="head"><h2>The collection</h2>
 <div id="cats" role="group" aria-label="Category"></div>
 <div class="find"><input id="q" type="search" placeholder="Search products" aria-label="Search products">
@@ -97,36 +34,15 @@ header.ink:not(.on){color:var(--cherry)}header.ink:not(.on) nav a{background-ima
 <div id="grid"></div>
 <p class="note">Sample products, prices and studio images, shown until the real range is added.</p></section>
 
-<style>
-#shades{background:var(--cherry);color:#fff}
-.shot{position:relative;overflow:hidden}.shot>img{width:100%;height:auto;aspect-ratio:2/1;object-fit:cover}
-#pick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:absolute;inset:0;padding-inline:4.6%}
-#pick button{color:#fff;transition:background-color .3s}#pick button:hover{background:#ffffff14}#pick button:focus-visible{outline-offset:-4px}
-#names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-inline:4.6%;text-align:center;font:500 clamp(15px,2.4vw,34px)/1.1 Bodoni,Didot,serif}
-#names button{min-height:64px}#names button:hover{color:var(--pink)}
-.intro{display:flex;flex-wrap:wrap;gap:20px 60px;justify-content:space-between;align-items:end;padding-block:clamp(48px,7vw,100px) clamp(24px,3vw,44px)}.intro p{max-width:38ch;font-size:18px}
-</style>
+<section id="routine" class="gut"><div><h2>Find your routine</h2><p>Three quick answers and we will put a set together for you.</p><div id="ask-me"></div></div><div id="plan" aria-live="polite"></div></section>
 <section id="shades" class="dark"><div class="intro gut"><h2>One lipstick,<br>five moods</h2><p>Velvet lipstick is creamy to put on and dries to a soft matte. Tap a colour to see it.</p></div>
 <div class="shot"><img src="img/row.webp" width="1700" height="850" loading="lazy" alt="Five open lipsticks in fuchsia, cherry, brick, cocoa and coral"><div id="pick" aria-hidden="true"></div></div>
 <div id="names"></div></section>
 
-<style>
-#how{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:var(--red);color:#fff}
-#how>img{width:100%;height:100%;object-fit:cover;max-height:900px}
-.steps{padding:clamp(48px,7vw,110px) max(5vw,16px);align-self:center}
-#how ol{list-style:none;padding:0;margin:clamp(24px,3vw,44px) 0 0}#how li{padding:20px 0;border-top:1px solid #ffffff59}
-#how h3{font-size:clamp(24px,2.5vw,34px);margin-bottom:6px}
-#help{padding-block:clamp(56px,8vw,120px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:36px}
-#help details{border-top:1px solid var(--cherry)}#help details:last-child{border-bottom:1px solid var(--cherry)}
-#help summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font:500 clamp(21px,2vw,27px)/1.2 Bodoni,Didot,serif}#help summary::-webkit-details-marker{display:none}
-#help summary::after{content:"+";font:300 28px/1 Hanken,sans-serif;color:var(--red)}#help [open] summary::after{content:"\2212"}
-#help details p{padding:0 0 24px;max-width:60ch}
-@media(max-width:760px){#how,#help{grid-template-columns:minmax(0,1fr)}#how>img{aspect-ratio:1/1}}
-footer{background:var(--cherry);color:#fff;padding-block:clamp(48px,7vw,100px) 32px;overflow:hidden}
-.mark{font:500 clamp(40px,12.9vw,250px)/.9 Bodoni,Didot,serif;letter-spacing:-.035em;white-space:nowrap}
-.end{display:flex;flex-wrap:wrap;gap:24px;align-items:center;justify-content:space-between;margin-top:36px}
-</style>
-<section id="how" class="dark"><img src="img/bloom.webp" width="720" height="900" loading="lazy" alt="Bloom perfume bottle"><div class="steps"><h2>How to order</h2><ol>
+<section id="scent" class="dark"><div class="intro gut"><h2>Flower or citrus?</h2><p>One to be remembered by, one to throw in your bag. Wear them apart, or the mist first and the perfume on top.</p></div>
+<div class="shot"><img src="img/scent.webp" width="1800" height="1000" loading="lazy" alt="Bloom perfume and Citrus body mist among rose petals on pink satin"><div id="halves"><button type="button" tabindex="-1" aria-hidden="true" data-view="bloom"></button><button type="button" tabindex="-1" aria-hidden="true" data-view="mist"></button></div></div>
+<div class="duo gut"><div><h3 data-price="bloom">Bloom eau de parfum</h3><p>Rose, pear and warm musk.</p><button class="btn" type="button" data-view="bloom">See Bloom</button></div><div><h3 data-price="mist">Citrus body mist</h3><p>Orange and mandarin.</p><button class="btn" type="button" data-view="mist">See Citrus</button></div></div></section>
+<section id="how" class="dark"><img src="img/bag.webp" width="900" height="1080" loading="lazy" alt="Red Scent and Glow shopping bag with a lipstick and face cream"><div class="steps"><h2>How to order</h2><ol>
 <li><h3>Fill your bag</h3><p>Choose your products, shades and quantities.</p></li>
 <li><h3>Send it on WhatsApp</h3><p>Your full order is written into the message for you.</p></li>
 <li><h3>We confirm everything</h3><p>Stock and delivery cost, then you pay, mostly by EcoCash.</p></li></ol></div></section>
@@ -136,146 +52,22 @@ footer{background:var(--cherry);color:#fff;padding-block:clamp(48px,7vw,100px) 3
 <details><summary>How do I choose a shade?</summary><p>Tap the colours on a product to see each one. If you are between two, send us a photo in daylight on WhatsApp and we will help you pick.</p></details>
 <details><summary>What if I have sensitive skin?</summary><p>Ask us for the ingredient list before you order. Try a small amount on your inner arm first, and stop using anything that stings or causes a rash.</p></details>
 </div></section></main>
-<footer class="gut dark"><div class="mark">Scent and Glow</div><div class="end"><p>Perfume, makeup, skincare and hair care. <span id="phone"></span></p><a class="btn" id="ask" target="_blank" rel="noopener">Ask us on WhatsApp</a></div></footer>
+<footer class="gut dark"><div class="mark">Scent and Glow</div><div class="end"><p>Perfume, makeup, skincare and hair care. <span id="phone"></span><br><a href="privacy.html">Privacy</a></p><a class="btn" id="ask" target="_blank" rel="noopener">Ask us on WhatsApp</a></div></footer>
 
-<style>
-dialog{border:0;padding:0;color:var(--cherry);background:var(--blush)}dialog::backdrop{background:#23040acc}
-dialog .btn:hover{background:var(--cherry);color:#fff}
-.x{min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
-#view{width:min(980px,calc(100vw - 24px));max-width:none;max-height:calc(100dvh - 24px);overflow:auto}#view[open]{animation:rise .4s var(--ease)}@keyframes rise{from{opacity:0;transform:translateY(20px)}}
-#vin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.info{padding:22px 34px 34px;display:flex;flex-direction:column;gap:16px;align-items:flex-start}.info h2{font-size:clamp(32px,4vw,50px);margin-top:auto}.info .x{align-self:flex-end}.info b{font-size:24px;font-weight:600}.info .btn{width:100%}
-.sh{display:flex;flex-wrap:wrap;gap:4px 20px}.sh button{display:flex;align-items:center;gap:8px;min-height:44px;border-bottom:2px solid transparent}.sh button[aria-pressed=true]{border-color:var(--red);font-weight:600}.sh i{width:24px;height:24px;border-radius:50%}
-@media(max-width:620px){#vin{grid-template-columns:minmax(0,1fr)}#vin .pic{height:42dvh;aspect-ratio:auto}.info{padding:12px 20px 24px;gap:12px}}
-#cart{margin:0 0 0 auto;width:min(480px,100vw);max-width:none;height:100dvh;max-height:none}
-#cart[open]{display:flex;flex-direction:column;animation:slide .45s var(--ease)}@keyframes slide{from{transform:translateX(100%)}}
-.top{display:flex;justify-content:space-between;align-items:center;padding:18px 24px}.top h2{font-size:34px}
-.body{flex:1;overflow:auto;padding:0 24px 20px}
-.li{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:16px;padding:14px 0;border-top:1px solid #23040a33;align-items:center}
-.qty{display:flex;align-items:center;margin:4px 0 0 -14px}.qty button{width:44px;height:44px;font-size:22px}.qty span{min-width:22px;text-align:center}
-.f{display:grid;gap:16px;margin-top:20px}.f label{font-weight:600}.f input,.f textarea{font-weight:400}
-.find :focus-visible,.f :focus-visible{outline:0;box-shadow:0 2px 0 var(--red);border-color:var(--red)}
-.pay{padding:18px 24px;background:var(--cherry);color:#fff;display:grid;gap:10px}.pay .btn:hover{background:#fff;color:var(--cherry)}.tot{display:flex;justify-content:space-between;font-size:20px;font-weight:600}.pay small{font-size:14px}
-#toast{position:fixed;left:50%;bottom:24px;translate:-50% 0;background:var(--cherry);color:#fff;padding:14px 24px;font-weight:600;z-index:9;opacity:0;pointer-events:none;transition:opacity .2s;max-width:calc(100vw - 32px)}#toast.on{opacity:1}
-</style>
 <dialog id="view" aria-label="Product details"><div id="vin"></div></dialog>
 <dialog id="cart" aria-label="Your bag"><div class="top"><h2>Your bag</h2><button class="x" type="button" data-close>Close</button></div>
-<div class="body"><div id="items"></div><div class="f" id="form">
-<label>Your name<input id="buyer" autocomplete="name"></label>
-<label>Delivery area<input id="area" placeholder="Suburb and city"></label>
-<label>Note (optional)<textarea id="note" rows="2"></textarea></label></div></div>
-<div class="pay dark" id="pay"><div class="tot"><span>Total before delivery</span><span id="total"></span></div><small>Pay by EcoCash once we confirm your order on WhatsApp.</small>
+<div class="body"><div id="sent" role="status" hidden>Sent your order on WhatsApp? <button class="x" id="empty" type="button">Empty my bag</button></div><div id="items"></div><div class="f" id="form">
+<label><input id="buyer" autocomplete="name" placeholder=" "><span>Your name</span></label>
+<label><input id="area" placeholder=" "><span>Delivery area: suburb and city</span></label>
+<label><textarea id="note" rows="2" placeholder=" "></textarea><span>Note (optional)</span></label>
+<fieldset class="payby"><legend>I want to pay by</legend><div class="pick"><label><input type="radio" name="pay" value="EcoCash" checked><span>EcoCash</span></label><label><input type="radio" name="pay" value="Another way, please advise"><span>Another way</span></label></div></fieldset></div></div>
+<div class="pay dark" id="pay"><div class="tot"><span>Total before delivery</span><span id="total"></span></div><small>You pay once we confirm your order on WhatsApp.</small>
 <a class="btn" id="send" target="_blank" rel="noopener">Send order on WhatsApp</a>
 <button class="x" id="copy" type="button">Copy order text</button><small id="demo">The shop's WhatsApp number is not set yet. For now, WhatsApp will ask you to choose a contact.</small></div></dialog>
+<dialog id="menu" class="dark" aria-label="Menu"><div class="top"><span class="logo">Scent and Glow</span><button class="x" type="button" data-close>Close</button></div><nav><a href="#shop">Shop</a><a href="#routine">Routine finder</a><a href="#shades">Lipstick</a><a href="#scent">Fragrance</a><a href="#how">How to order</a><a href="#help">Before you buy</a></nav></dialog>
+<button id="bar" type="button" class="dark" data-bag><span id="bar-n"></span><span id="bar-t"></span><u>View bag</u></button>
 <div id="toast" role="status"></div>
-
-<script>
-/* ===== EDIT THE SHOP HERE ===== */
-const SHOP={
-  name:'Scent and Glow',
-  whatsapp:'',      // full number with country code, digits only
-  currency:'$'
-};
-// To use a real photo: put it in the img folder and change the file name here.
-// cat: makeup, skin, hair or scent. big: true makes a double-size tile.
-const PRODUCTS=[
- {id:'lip',cat:'makeup',big:true,name:'Velvet lipstick',size:'3.5 g',price:8,text:'A creamy bullet lipstick with a soft matte finish.',shades:[['Cherry','#c40022','img/lip.webp'],['Fuchsia','#d1005c','img/lip-1.webp'],['Brick','#8f2f1c','img/lip-2.webp'],['Cocoa','#4f1d14','img/lip-3.webp'],['Coral','#e8541e','img/lip-4.webp']]},
- {id:'serum',cat:'skin',name:'Vitamin C serum',size:'30 ml',price:15,img:'img/serum.webp',text:'A light daily serum. Use a few drops in the morning, then sunscreen.'},
- {id:'curl',cat:'hair',name:'Curl butter',size:'250 ml',price:11,img:'img/curl.webp',text:'A rich leave-in butter for curls, coils and twist-outs.'},
- {id:'cream',cat:'skin',name:'Daily glow moisturiser',size:'50 ml',price:12,img:'img/cream.webp',text:'An everyday face cream that sits well under makeup.'},
- {id:'found',cat:'makeup',name:'Skin tint foundation',size:'30 ml',price:14,text:'Light to medium coverage with a natural finish.',shades:[['Honey','#c58a56','img/found.webp'],['Caramel','#a0622f','img/found-1.webp'],['Chestnut','#74401f','img/found-2.webp'],['Espresso','#40200f','img/found-3.webp']]},
- {id:'shampoo',cat:'hair',name:'Moisture shampoo',size:'400 ml',price:9,img:'img/shampoo.webp',text:'A gentle wash for dry or textured hair.'},
- {id:'mist',cat:'scent',name:'Citrus body mist',size:'150 ml',price:10,img:'img/mist.webp',text:'A light spray with orange and mandarin.'},
- {id:'bloom',cat:'scent',big:true,name:'Bloom eau de parfum',size:'50 ml',price:28,img:'img/bloom.webp',text:'A floral scent with rose, pear and warm musk.'},
- {id:'blush',cat:'makeup',name:'Pressed blush',size:'6 g',price:9,text:'A buildable powder blush in a mirrored compact.',shades:[['Coral','#f2674a','img/blush.webp'],['Rose','#ea4668','img/blush-1.webp'],['Berry','#8d1240','img/blush-2.webp']]},
- {id:'wash',cat:'skin',name:'Gentle gel cleanser',size:'150 ml',price:10,img:'img/wash.webp',text:'A low-foam face wash for morning and evening.'},
- {id:'mascara',cat:'makeup',name:'Big lash mascara',size:'10 ml',price:9,img:'img/mascara.webp',text:'A black mascara with a full, curved brush.'},
- {id:'lotion',cat:'scent',name:'Shimmer body lotion',size:'250 ml',price:13,img:'img/lotion.webp',text:'A body lotion with a soft golden shimmer.'}
-];
-/* ===== END OF SHOP SETTINGS ===== */
-{
-const $=i=>document.getElementById(i),KEY='scent-and-glow-bag',money=n=>SHOP.currency+n.toFixed(2);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
-const CATS=[['all','All'],['makeup','Makeup'],['skin','Skincare'],['hair','Hair care'],['scent','Fragrance and body']];
-const tone={};
-const FIELDS=['buyer','area','note'];
-let cat='all',cart=[],open=null,shade=0,timer;
-const get=id=>PRODUCTS.find(p=>p.id===id);
-const pic=(p,s=0)=>`<img src="${esc(p.shades?p.shades[s][2]:p.img)}" alt="" width="720" height="900" loading="lazy">`;
-const state=()=>({cart,f:FIELDS.map(i=>$(i).value)});
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(state()))}catch{}};
-const load=d=>{if(!d||!Array.isArray(d.cart))return;cart=d.cart.filter(l=>get(l.id)&&l.n>0&&(!get(l.id).shades||get(l.id).shades[l.s]));FIELDS.forEach((i,k)=>$(i).value=d.f?.[k]||'')};
-const toast=t=>{$('toast').textContent=t;$('toast').classList.add('on');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('on'),2200)};
-const wa=t=>`https://wa.me/${SHOP.whatsapp.replace(/\D/g,'')}?text=${encodeURIComponent(t)}`;
-const title=l=>{const p=get(l.id);return p.name+(p.shades?` (${p.shades[l.s][0]})`:'')};
-const sum=()=>cart.reduce((t,l)=>t+get(l.id).price*l.n,0);
-const order=()=>[`Hi ${SHOP.name}, I would like to order:`,'',...cart.map(l=>`${l.n} x ${title(l)}, ${money(get(l.id).price*l.n)}`),'',`Total before delivery: ${money(sum())}`,...[['Name','buyer'],['Delivery area','area'],['Note','note']].filter(x=>$(x[1]).value.trim()).map(x=>`${x[0]}: ${$(x[1]).value.trim()}`)].join('\n');
-function grid(){
- $('cats').innerHTML=CATS.map(c=>`<button type="button" data-cat="${c[0]}" aria-pressed="${c[0]===cat}">${c[1]}</button>`).join('');
- const q=$('q').value.trim().toLowerCase(),o=$('sort').value;
- const list=PRODUCTS.filter(p=>(cat==='all'||p.cat===cat)&&(p.name+' '+p.text+' '+CATS.find(c=>c[0]===p.cat)[1]).toLowerCase().includes(q));
- if(o)list.sort((x,y)=>o==='lo'?x.price-y.price:o==='hi'?y.price-x.price:x.name.localeCompare(y.name));
- $('grid').innerHTML=list.map(p=>{const s=tone[p.id]||0;return `<article class="p${p.big&&cat==='all'&&!q&&!o?' big':''}"><button class="pic" type="button" data-view="${p.id}" aria-label="View ${esc(p.name)}">${pic(p,s)}</button><h3>${esc(p.name)}</h3><p class="s">${esc(p.size)}${p.shades?`, <span>${esc(p.shades[s][0])}</span>`:''}</p>${p.shades?`<div class="dots" role="group" aria-label="${esc(p.name)} shade">${p.shades.map((h,i)=>`<button type="button" data-tone="${p.id},${i}" aria-label="${esc(h[0])}" aria-pressed="${i===s}"><i style="background:${h[1]}"></i></button>`).join('')}</div>`:''}<div class="row"><b>${money(p.price)}</b><button class="add" type="button" data-add="${p.id}" aria-label="Add ${esc(p.name)} to bag">Add to bag</button></div></article>`}).join('')+(cat==='all'&&!q&&!o?`<aside class="help dark"><h3>Not sure which shade is yours?</h3><p>Send us a photo in daylight and we will help you pick.</p><a class="btn" target="_blank" rel="noopener" href="${wa(`Hi ${SHOP.name}, please help me choose a shade.`)}">Ask on WhatsApp</a></aside>`:'')||'<p>Nothing matches that search. Try another word or choose All.</p>';
-}
-function view(){const p=open;$('vin').innerHTML=`<div class="pic">${pic(p,shade)}</div><div class="info"><button class="x" type="button" data-close>Close</button><h2>${esc(p.name)}</h2><p>${esc(p.text)}</p><p>${esc(p.size)}</p>${p.shades?`<div class="sh" role="group" aria-label="Shade">${p.shades.map((s,i)=>`<button type="button" data-shade="${i}" aria-pressed="${i===shade}"><i style="background:${s[1]}"></i>${esc(s[0])}</button>`).join('')}</div>`:''}<b>${money(p.price)}</b><button class="btn" type="button" data-add="${p.id}">Add to bag</button></div>`}
-function bag(){
- const n=cart.reduce((t,l)=>t+l.n,0);$('count').textContent=n;$('form').hidden=$('pay').hidden=!n;
- $('items').innerHTML=cart.map((l,i)=>`<div class="li"><div class="pic">${pic(get(l.id),l.s)}</div><div><strong>${esc(title(l))}</strong><div class="qty"><button type="button" data-q="${i},-1" aria-label="Remove one ${esc(title(l))}">−</button><span>${l.n}</span><button type="button" data-q="${i},1" aria-label="Add one ${esc(title(l))}">+</button></div></div><b>${money(get(l.id).price*l.n)}</b></div>`).join('')||'<p style="padding:24px 0">Your bag is empty. Add a product and it will show here.</p>';
- link();save();
-}
-function link(){$('total').textContent=money(sum());$('send').href=wa(order())}
-document.addEventListener('click',e=>{
- if(e.target.tagName==='DIALOG')return e.target.close();
- const b=e.target.closest('[data-cat],[data-tone],[data-view],[data-add],[data-shade],[data-q],[data-close]');if(!b)return;const d=b.dataset;
- if(d.cat){cat=d.cat;$('q').value='';grid();if(b.tagName==='BUTTON')$('cats').querySelector(`[data-cat="${cat}"]`).focus({preventScroll:true})}
- else if(d.view){open=get(d.view);shade=d.s?+d.s:tone[d.view]||0;view();$('view').showModal()}
- else if(d.tone){const [id,i]=d.tone.split(','),p=get(id),c=b.closest('.p');tone[id]=+i;c.querySelector('.pic img').src=p.shades[i][2];c.querySelector('.s span').textContent=p.shades[i][0];c.querySelectorAll('[data-tone]').forEach(x=>x.setAttribute('aria-pressed',x===b))}
- else if(d.shade){shade=+d.shade;view();$('vin').querySelector(`[data-shade="${shade}"]`).focus()}
- else if(d.add){const s=get(d.add).shades?($('view').open?shade:tone[d.add]||0):0,l=cart.find(l=>l.id===d.add&&l.s===s);l?l.n++:cart.push({id:d.add,s,n:1});if($('view').open)$('view').close();bag();toast(get(d.add).name+' added to bag')}
- else if(d.q){const [i,n]=d.q.split(',').map(Number);cart[i].n+=n;if(cart[i].n<1)cart.splice(i,1);bag();($('items').querySelector(`[data-q="${d.q}"]`)||$('cart').querySelector('[data-close]')).focus()}
- else b.closest('dialog').close();
-});
-$('bag').onclick=()=>$('cart').showModal();
-$('q').oninput=$('sort').onchange=grid;
-FIELDS.forEach(i=>$(i).addEventListener('input',()=>{link();save()}));
-$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(order());$('copy').textContent='Order copied'}catch{$('copy').textContent='Copying is blocked here'}setTimeout(()=>$('copy').textContent='Copy order text',2200)};
-$('ask').href=wa(`Hi ${SHOP.name}, I have a question.`);
-$('demo').hidden=!!SHOP.whatsapp;$('phone').textContent=SHOP.whatsapp?'WhatsApp +'+SHOP.whatsapp.replace(/\D/g,''):'';
-try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
-{const o=[1,0,2,3,4],sh=get('lip').shades;
-$('pick').innerHTML=o.map(i=>`<button type="button" tabindex="-1" data-view="lip" data-s="${i}"></button>`).join('');
-$('names').innerHTML=o.map(i=>`<button type="button" data-view="lip" data-s="${i}">${esc(sh[i][0])}</button>`).join('')}
-grid();bag();
-const bar=document.querySelector('header'),tint=()=>bar.classList.toggle('on',scrollY>60);addEventListener('scroll',tint,{passive:true});tint();
-// Front page slide show: moves every 6.5 seconds, waits while a button is hovered or focused, stops with the pause button.
-{const hero=document.querySelector('.hero'),sl=[...hero.querySelectorAll('.slide')],ctl=hero.querySelector('.ctl'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let at=0,run=!calm,sx=null,sy=0;
-ctl.innerHTML=sl.map((x,i)=>`<button class="bar" type="button" data-slide="${i}" aria-label="Show slide ${i+1}: ${esc(x.querySelector('h1,h2').textContent)}"><i></i></button>`).join('')+'<button id="pause" type="button"></button>';
-const show=i=>{at=(i+sl.length)%sl.length;sl.forEach((x,k)=>x.classList.toggle('on',k===at));const ink=sl[at].classList.contains('ink');[hero,bar].forEach(x=>x.classList.toggle('ink',ink));ctl.querySelectorAll('.bar').forEach((x,k)=>x.setAttribute('aria-current',k===at))};
-const mode=()=>{hero.classList.toggle('play',run);$('pause').setAttribute('aria-label',run?'Pause slide show':'Play slide show');$('pause').innerHTML=run?'<svg viewBox="0 0 16 16"><path d="M3 2h3.5v12H3zM9.5 2H13v12H9.5z"/></svg>':'<svg viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg>'};
-const hold={};const held=(k,v)=>{hold[k]=v;hero.classList.toggle('hold',Object.values(hold).some(Boolean))};
-ctl.addEventListener('animationend',()=>show(at+1));
-ctl.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='pause'){run=!run;mode()}else show(+b.dataset.slide)});
-hero.addEventListener('keydown',e=>{const k={ArrowLeft:-1,ArrowRight:1}[e.key];if(k)show(at+k)});
-hero.addEventListener('pointerover',e=>held('mouse',e.pointerType==='mouse'&&!!e.target.closest('.btn,.ctl')));hero.addEventListener('pointerleave',()=>held('mouse',false));
-hero.addEventListener('focusin',e=>held('focus',e.target.matches(':focus-visible')));hero.addEventListener('focusout',()=>held('focus',false));
-hero.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
-hero.addEventListener('touchend',e=>{if(sx===null)return;const x=e.changedTouches[0].clientX-sx,y=e.changedTouches[0].clientY-sy;sx=null;if(Math.abs(x)>45&&Math.abs(x)>Math.abs(y)*1.4)show(at+(x<0?1:-1))},{passive:true});
-new IntersectionObserver(es=>held('away',!es[es.length-1].isIntersecting)).observe(hero);
-show(0);mode();$('pause').hidden=calm}
-const hot=window.claude?.hot;hot?.snapshot?.(state);hot?.ready?.(d=>{if(d?.cart){load(d);bag()}});
-}
-</script>
+<script src="products.js"></script>
 <script src="gsap.min.js"></script><script src="ScrollTrigger.min.js"></script>
-<script>
-// Calm movement. The page is complete without it: nothing is hidden in the CSS.
-if(window.gsap&&window.ScrollTrigger){
- gsap.registerPlugin(ScrollTrigger);
- gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
-  gsap.fromTo('.shot>img',{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:'.shot',start:'top bottom',end:'bottom bottom',scrub:true}});
-  gsap.fromTo('.mark',{xPercent:9},{xPercent:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
-  gsap.to('.slide picture',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
- });
-}
-</script>
+<script src="app.js"></script>
 </body></html>
