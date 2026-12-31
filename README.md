@@ -8,7 +8,7 @@ It is a plain static site with no build step. To view it, run `python3 -m http.s
 
 Everything the owner changes is in `products.js`:
 
-- `whatsapp`: the shop number with country code, digits only. It is still blank.
+- `whatsapp`: the shop number with country code, digits only.
 - `PRODUCTS`: names, sizes, prices, shades, photos, how to use, and what goes well with what. These are samples for now.
 - `soldOut:true` stops orders for a product. `was:12` shows an old price crossed out.
 - `ROUTINE`: which products each answer in the routine finder suggests.
@@ -23,7 +23,7 @@ To use a real photo, put it in `img/` and change the file name in `PRODUCTS`. Po
 
 ## Before launch
 
-- Add the WhatsApp number and the real products, prices and photos.
+- Add the real products, prices and photos.
 - Agree a returns policy and add it to "Before you buy".
 - If the shop moves to its own web address, replace `scentglow.vercel.app` in `index.html`, `privacy.html`, `sitemap.xml` and `robots.txt`.
 
