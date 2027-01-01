@@ -64,8 +64,6 @@ function fly(src,from){
  const dx=to.left+(phone?40:to.width/2)-x-w/2,dy=to.top+to.height/2-y-h/2,up=phone?-60:Math.min(0,dy)*.55-20;
  m.animate([{transform:'none',opacity:1},{transform:`translate(${dx*.45}px,${up}px) scale(.7)`,opacity:1,offset:.45},{transform:`translate(${dx}px,${dy}px) scale(.1)`,opacity:.5}],{duration:680,easing:'cubic-bezier(.4,0,.3,1)'}).onfinish=()=>{m.remove();pop($('count'));pop($('bar-n'))};
 }
-const reveal=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;reveal.unobserve(e.target);
- const pic=e.target.matches('.pic');e.target.animate([{clipPath:'inset(100% 0 0 0)',transform:pic?'none':'translateY(24px)'},{clipPath:'inset(-10% 0 -20% 0)',transform:'none'}],{duration:pic?900:750,easing:'cubic-bezier(.23,1,.32,1)'})}),{rootMargin:'0px 0px -4% 0px'});
 
 /* ---------- product grid ---------- */
 const heart=p=>{const on=saved.includes(p.id);return `<button class="heart" type="button" data-save="${p.id}" aria-pressed="${on}" aria-label="Save ${esc(p.name)}">${HEART}</button>`};
@@ -93,6 +91,8 @@ function grid(){
   ||'<p>Nothing matches. Try another word, a wider price or a different category.</p>';
  $('found').textContent=list.length+(list.length===1?' product':' products');$('clear').hidden=!narrowed();
 }
+// Choosing a category part way down the list goes back to the first product.
+function toGrid(){const c=$('cats'),b=c.querySelector('[aria-pressed=true]');c.scrollLeft=b.offsetLeft-(c.clientWidth-b.offsetWidth)/2;if($('grid').getBoundingClientRect().top<c.getBoundingClientRect().bottom)$('grid').scrollIntoView({behavior:calm?'auto':'smooth'})}
 function keep(id){
  saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];
  const on=saved.includes(id);
@@ -176,7 +176,7 @@ const picks=()=>[...new Set(ROUTINE.flatMap((r,i)=>r.answers[+document.querySele
 $('ask-me').innerHTML=ROUTINE.map((r,i)=>`<fieldset><legend>${esc(r.ask)}</legend><div class="pick">${r.answers.map((a,k)=>`<label><input type="radio" name="r${i}" value="${k}"${k?'':' checked'}><span>${esc(a[0])}</span></label>`).join('')}</div></fieldset>`).join('');
 function plan(){
  const list=picks(),t=list.reduce((a,p)=>a+p.price,0);
- $('plan').innerHTML=`<ul>${list.map(p=>`<li><button type="button" data-view="${p.id}"><span class="pic">${pic(p,tone[p.id]||0)}</span><span><strong>${esc(p.name)}</strong><small>${p.shades?esc(p.shades[tone[p.id]||0][0])+', tap to change the shade':esc(p.size)}</small></span><b>${money(p.price)}</b></button></li>`).join('')}</ul><div class="tot"><span>${items(list.length)}</span><span>${money(t)}</span></div><button class="btn" type="button" data-plan>Add all to bag</button>`;
+ $('plan').innerHTML=`<ul>${list.map(p=>`<li><button type="button" data-view="${p.id}"><span class="pic">${pic(p,tone[p.id]||0)}</span><span><strong>${esc(p.name)}</strong><small>${p.shades?esc(p.shades[tone[p.id]||0][0]):esc(p.size)}</small></span><b>${money(p.price)}</b></button></li>`).join('')}</ul><div class="tot"><span>${items(list.length)}</span><span>${money(t)}</span></div><button class="btn" type="button" data-plan>Add all to bag</button>`;
 }
 $('ask-me').addEventListener('change',plan);
 
@@ -184,7 +184,7 @@ $('ask-me').addEventListener('change',plan);
 document.addEventListener('click',e=>{
  if(e.target.tagName==='DIALOG')return e.target.close();
  const b=e.target.closest('[data-cat],[data-tone],[data-view],[data-add],[data-shade],[data-shot],[data-save],[data-n],[data-q],[data-plan],[data-bag],[data-close],#share');if(!b)return;const d=b.dataset;
- if(d.cat){cat=d.cat;$('q').value='';if(b.tagName!=='BUTTON')clearFilters();grid();if(b.tagName==='BUTTON')$('cats').querySelector(`[data-cat="${cat}"]`).focus({preventScroll:true})}
+ if(d.cat){cat=d.cat;$('q').value='';if(b.tagName!=='BUTTON')clearFilters();grid();if(b.tagName==='BUTTON'){$('cats').querySelector(`[data-cat="${cat}"]`).focus({preventScroll:true});toGrid()}}
  else if(d.save)keep(d.save);
  else if(d.view)show(d.view,d.s?+d.s:undefined);
  else if(d.tone){const [id,i]=d.tone.split(','),p=get(id),c=b.closest('.p');tone[id]=+i;all('.pic img',c).forEach((m,k)=>m.src=photo(p,+i,k));c.querySelector('.s span').textContent=p.shades[i][0];all('[data-tone]',c).forEach(x=>x.setAttribute('aria-pressed',x===b));plan()}
@@ -215,9 +215,17 @@ $('ask').href=wa(`Hi ${SHOP.name}, I have a question.`);
 $('demo').hidden=!!SHOP.whatsapp;$('phone').textContent=SHOP.whatsapp?'WhatsApp +'+SHOP.whatsapp.replace(/\D/g,''):'';
 
 /* ---------- lipstick row and prices in the page ---------- */
-{const o=[1,0,2,3,4],sh=get('lip')?.shades;
-if(sh){$('pick').innerHTML=o.map(i=>`<button type="button" tabindex="-1" data-view="lip" data-s="${i}"></button>`).join('');
-$('names').innerHTML=o.map(i=>`<button type="button" data-view="lip" data-s="${i}">${esc(sh[i][0])}</button>`).join('')}}
+{const o=[1,0,2,3,4],at=[.092,.276,.459,.645,.895],lip=get('lip'),sh=lip?.shades,sec=$('shades');
+if(!sh)sec.hidden=true;else{let on=0;
+$('names').innerHTML=o.map(i=>`<button type="button" data-mood="${i}">${esc(sh[i][0])}</button>`).join('');
+// The picture is one long row of lipsticks. Choosing a name slides it to that lipstick.
+const mood=i=>{on=i;const cam=$('cam'),m=cam.querySelector('img'),w=m.offsetWidth,v=cam.clientWidth,x=at[o.indexOf(i)]*w,left=Math.max(0,Math.min(w-v,x-v/2));
+ m.style.transform=`translateX(${-left}px)`;cam.style.setProperty('--x',(x-left)/v*100+'%');
+ sec.style.setProperty('--mood',sh[i][1]);all('[data-mood]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.mood===i));$('lip-add').textContent=off(lip)?'Sold out':`Add ${sh[i][0]} to bag, ${money(lip.price)}`};
+$('names').onclick=e=>{const b=e.target.closest('button');if(b)mood(+b.dataset.mood)};
+$('lip-see').onclick=()=>show('lip',on);$('lip-add').disabled=!!off(lip);
+$('lip-add').onclick=()=>{put('lip',on,1);bag();fly(sh[on][2],$('cam').getBoundingClientRect());toast(`${sh[on][0]} lipstick added to bag`)};
+new ResizeObserver(()=>mood(on)).observe($('cam'));mood(0)}}
 // Naturals and candles: tap a product in the picture, or its name below it.
 for(const c of ['natural','candle']){const l=PRODUCTS.filter(p=>p.cat===c),box=$(c+'s');if(!l.length){box.hidden=true;continue}
  box.style.setProperty('--n',l.length);box.querySelector('.over').innerHTML=l.map(p=>`<button type="button" tabindex="-1" data-view="${p.id}"></button>`).join('');
@@ -229,7 +237,6 @@ try{load(JSON.parse(localStorage.getItem(KEY)))}catch{}
 grid();plan();bag();
 if(SHOP.payOnline==='preview')openPay('preview');
 else if(SHOP.payOnline)fetch('/api/pay').then(r=>r.json()).then(d=>{if(d.ready)openPay('live')}).catch(()=>{});
-if(!calm)all('main h2:not(.slide h2),#grid .pic').forEach(x=>reveal.observe(x));
 const bar=document.querySelector('header'),tint=()=>bar.classList.toggle('on',scrollY>60);addEventListener('scroll',tint,{passive:true});tint();
 // Front page slide show: moves every 6.5 seconds, waits while a button is hovered or focused, stops with the pause button.
 {const hero=document.querySelector('.hero'),sl=[...hero.querySelectorAll('.slide')],ctl=hero.querySelector('.ctl'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -259,7 +266,6 @@ if(window.gsap&&window.ScrollTrigger){
  gsap.registerPlugin(ScrollTrigger);
  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)',()=>{
   document.querySelectorAll('.shot').forEach(s=>gsap.fromTo(s.querySelector('img'),{scale:1.12},{scale:1,ease:'none',scrollTrigger:{trigger:s,start:'top bottom',end:'bottom bottom',scrub:true}}));
-  gsap.fromTo('.mark',{xPercent:9},{xPercent:0,ease:'none',scrollTrigger:{trigger:'footer',start:'top bottom',end:'bottom bottom',scrub:true}});
   gsap.to('.slide picture',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
  });
 }

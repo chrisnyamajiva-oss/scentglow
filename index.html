@@ -31,9 +31,9 @@
 <div class="say"><h2>Soft curls, all week</h2><p>A gentle wash and a rich butter for curls, coils and twist-outs.</p><a class="btn" href="#shop" data-cat="hair">Shop hair care</a></div></div>
 <div class="ctl"></div></section>
 
-<section id="shop" class="gut"><div class="head"><h2>The collection</h2>
+<section id="shop" class="gut"><h2>The collection</h2>
 <div id="cats" role="group" aria-label="Category"></div>
-<div class="find"><input id="q" type="search" placeholder="Search products" aria-label="Search products">
+<div class="head"><div class="find"><input id="q" type="search" placeholder="Search products" aria-label="Search products">
 <select id="sort" aria-label="Sort by"><option value="">Featured</option><option value="lo">Price, low to high</option><option value="hi">Price, high to low</option><option value="az">Name, A to Z</option></select></div>
 <div class="filter" role="group" aria-label="Filters"><div class="price"><span>Price <b id="span"></b></span><div class="range" id="range"><input id="pmin" type="range" aria-label="Lowest price"><input id="pmax" type="range" aria-label="Highest price"></div></div>
 <label class="now"><input id="now" type="checkbox"><i></i>Available now</label>
@@ -41,20 +41,20 @@
 <div id="grid"></div>
 <p class="note">Sample products, prices and studio images, shown until the real range is added. Naturals and candles are coming soon.</p></section>
 
-<section id="naturals" class="dark strip"><div class="intro gut"><h2>Grown close<br>to home</h2><p>Seed oils, butter, soap and loofahs from plants that grow in Zimbabwe. This range is coming soon. Tap one to see more.</p></div>
+
+<section id="shades" class="dark"><div class="cam" id="cam"><img src="img/row.webp" width="1700" height="850" loading="lazy" alt="Five open lipsticks in fuchsia, cherry, brick, cocoa and coral"></div>
+<div class="moods"><h2>One lipstick, five moods</h2><div id="names" role="group" aria-label="Lipstick shade"></div>
+<p>Creamy to put on, soft matte once it dries.</p><div class="act"><button class="btn" id="lip-add" type="button"></button><button class="x" id="lip-see" type="button">See it close up</button></div></div></section>
+<section id="naturals" class="dark strip"><div class="intro gut"><h2>Grown close to home</h2><p>Seed oils, butter, soap and loofahs from plants that grow in Zimbabwe. This range is coming soon. Tap one to see more.</p></div>
 <div class="shot"><img src="img/nat.webp" width="1800" height="1000" loading="lazy" alt="Loofah, baobab oil, marula oil, mafura butter and zumbani soap on golden satin"><div class="over" aria-hidden="true"></div></div>
 <div class="under"></div></section>
-<section id="candles" class="dark strip"><div class="intro gut"><h2>Candles that<br>smell like home</h2><p>Four scents from the bush, the mountains and the beehive. Coming soon. Tell us which one you want first.</p></div>
+<section id="scent" class="dark"><h2 class="gut"><span>Flower</span> <span>or citrus?</span></h2>
+<div class="shot"><img src="img/scent.webp" width="1800" height="1000" loading="lazy" alt="Bloom perfume and Citrus body mist among rose petals on pink satin"><div id="halves"><button type="button" tabindex="-1" aria-hidden="true" data-view="bloom"></button><button type="button" tabindex="-1" aria-hidden="true" data-view="mist"></button></div></div>
+<div class="duo gut"><div><h3 data-price="bloom">Bloom eau de parfum</h3><p>Rose, pear and warm musk.</p><button class="btn" type="button" data-view="bloom">See Bloom</button></div><div><h3 data-price="mist">Citrus body mist</h3><p>Orange and mandarin.</p><button class="btn" type="button" data-view="mist">See Citrus</button></div><p class="tip">Wear them apart, or put the mist on first and the perfume on top.</p></div></section>
+<section id="candles" class="dark strip"><div class="intro gut"><h2>Candles that smell like home</h2><p>Four scents from the bush, the mountains and the beehive. Coming soon. Tell us which one you want first.</p></div>
 <div class="shot"><img src="img/glow.webp" width="1800" height="900" loading="lazy" alt="Four lit candles: zumbani, Nyanga pine, wild honey and resurrection bush"><div class="over" aria-hidden="true"></div></div>
 <div class="under"></div></section>
 <section id="routine" class="gut"><div><h2>Find your routine</h2><p>Three quick answers and we will put a set together for you.</p><div id="ask-me"></div></div><div id="plan" aria-live="polite"></div></section>
-<section id="shades" class="dark"><div class="intro gut"><h2>One lipstick,<br>five moods</h2><p>Velvet lipstick is creamy to put on and dries to a soft matte. Tap a colour to see it.</p></div>
-<div class="shot"><img src="img/row.webp" width="1700" height="850" loading="lazy" alt="Five open lipsticks in fuchsia, cherry, brick, cocoa and coral"><div id="pick" aria-hidden="true"></div></div>
-<div id="names"></div></section>
-
-<section id="scent" class="dark"><div class="intro gut"><h2>Flower or citrus?</h2><p>One to be remembered by, one to throw in your bag. Wear them apart, or the mist first and the perfume on top.</p></div>
-<div class="shot"><img src="img/scent.webp" width="1800" height="1000" loading="lazy" alt="Bloom perfume and Citrus body mist among rose petals on pink satin"><div id="halves"><button type="button" tabindex="-1" aria-hidden="true" data-view="bloom"></button><button type="button" tabindex="-1" aria-hidden="true" data-view="mist"></button></div></div>
-<div class="duo gut"><div><h3 data-price="bloom">Bloom eau de parfum</h3><p>Rose, pear and warm musk.</p><button class="btn" type="button" data-view="bloom">See Bloom</button></div><div><h3 data-price="mist">Citrus body mist</h3><p>Orange and mandarin.</p><button class="btn" type="button" data-view="mist">See Citrus</button></div></div></section>
 <section id="how" class="dark"><img src="img/bag.webp" width="900" height="1080" loading="lazy" alt="Red Scent and Glow shopping bag with a lipstick and face cream"><div class="steps"><h2>How to order</h2><ol>
 <li><h3>Fill your bag</h3><p>Choose your products, shades and quantities.</p></li>
 <li><h3 class="pay-off">Send it on WhatsApp</h3><p class="pay-off">Your full order is written into the message for you.</p><h3 class="pay-on">Pay securely</h3><p class="pay-on">Card or EcoCash through Paynow. You can still order on WhatsApp if you prefer.</p></li>
